@@ -112,6 +112,7 @@ const push=()=>rpc("put_progress",{p_token:TK,p_data:{S,nm:M.nm},p_ts:TS}).then(
 function cs(t){window.__sync=t;const e=$("ft");if(e)e.title=t}
 const sv=(n)=>{try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(K+"m",JSON.stringify(M));if(n!==0){TS=Date.now();localStorage.setItem(K+"ts",TS);clearTimeout(pt);pt=setTimeout(push,800)}}catch(e){}};
 function pull(){rpc("get_progress",{p_token:TK}).then(a=>{const r=a&&a[0];if(!r){if(Object.keys(S).length)push();return}
+if(TS===0&&Object.keys(S).length){S=Object.assign({},r.data.S||{},S);TS=Date.now();localStorage.setItem(K+"ts",TS);sv(0);render();push();cs("Merged");return}
 if(r.ts>TS){S=r.data.S||{};if(r.data.nm!=null){M.nm=r.data.nm;$("nm").value=M.nm}TS=r.ts;localStorage.setItem(K+"ts",TS);sv(0);render();cs("Loaded from online")}
 else if(r.ts<TS)push();else cs("In sync")}).catch(()=>cs("Offline, saved on this device"))}
 function syncCode(){const c=prompt("Your sync code (copy it to use another device). To use a code from another device, paste it here:",TK);if(c&&c.trim().length>=32&&c.trim()!==TK){TK=c.trim();localStorage.setItem(K+"tok",TK);TS=0;localStorage.setItem(K+"ts",0);pull()}}
