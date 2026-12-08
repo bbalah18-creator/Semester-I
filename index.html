@@ -88,8 +88,21 @@ h1.mt{padding-right:.34em;margin-right:-.34em;flex:0 0 auto}
 .sh b{text-transform:uppercase;font-size:var(--shfs);width:7.38em;white-space:nowrap;padding-left:.3em}
 .cn{grid-column:3;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .dn{grid-column:2;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:right;justify-self:end;white-space:nowrap}
-.pb{grid-column:1/-1;margin-top:11px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--a) 15%, var(--line));overflow:hidden}
-.pb i{display:block;height:100%;width:0;border-radius:999px;background:var(--a);transition:width .45s var(--ease-out)}
+.pb{grid-column:1/-1;margin-top:11px;height:6px;border-radius:999px;background:color-mix(in srgb,var(--a) 15%, var(--line))}
+.pb i{position:relative;display:block;height:100%;width:0;border-radius:999px;overflow:hidden;background:var(--a);box-shadow:0 0 6px color-mix(in srgb,var(--a) 60%, transparent),0 0 14px color-mix(in srgb,var(--a) 32%, transparent);transition:width .45s var(--ease-out);animation:bglow 3.6s ease-in-out 1.1s infinite}
+body.binit .pb i{animation:bfill .8s var(--ease-io) backwards,bglow 3.6s ease-in-out 1.1s infinite}
+.sc:nth-of-type(2) .pb i{animation-delay:.06s,.06s}
+.sc:nth-of-type(3) .pb i{animation-delay:.12s,.12s}
+.sc:nth-of-type(4) .pb i{animation-delay:.18s,.18s}
+.sc:nth-of-type(5) .pb i{animation-delay:.24s,.24s}
+.sc:nth-of-type(6) .pb i{animation-delay:.3s,.3s}
+.sc:nth-of-type(7) .pb i{animation-delay:.36s,.36s}
+.pmsvg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pmr{animation:pmslide var(--sp,3s) linear infinite}
+@keyframes pmslide{from{transform:translateX(0)}to{transform:translateX(26px)}}
+[data-s="Anatomy"]{--sp:2.6s}[data-s="Embryology"]{--sp:5.4s}[data-s="Physiology"]{--sp:1.5s}[data-s="Histology"]{--sp:7.5s}[data-s="Biochemistry"]{--sp:4.2s}[data-s="Genetics"]{--sp:3.2s}[data-s="PCM"]{--sp:1.1s}
+@keyframes bfill{from{width:0}}
+@keyframes bglow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--a) 60%, transparent),0 0 14px color-mix(in srgb,var(--a) 32%, transparent)}50%{box-shadow:0 0 9px color-mix(in srgb,var(--a) 80%, transparent),0 0 20px color-mix(in srgb,var(--a) 52%, transparent)}}
 .chev{grid-column:4;justify-self:end;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .22s var(--ease-out)}
 .sc.cl .chev{transform:rotate(-45deg);margin-top:0}
 @media(hover:hover){.sh:hover{background:color-mix(in srgb,var(--a) 11%, transparent)}}
@@ -119,32 +132,7 @@ h1.mt{padding-right:.34em;margin-right:-.34em;flex:0 0 auto}
 .gt{font-size:13px;font-weight:700;color:var(--fg);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;cursor:pointer;padding:6px 2px;border-radius:8px}
 .gt[hidden]{display:none}
 /* next up */
-.nu{margin:0 0 24px}
-.nuin{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-xl);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1)}
-.nuk{flex:none;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.nut{min-width:0;display:flex;flex-direction:column;gap:3px}
-.nut b{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--ink)}
-.nut span{font-size:14.5px;font-weight:600;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nub{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:10px 15px;cursor:pointer;transition:transform .16s var(--ease-out),opacity .16s var(--ease-out)}
-.nub:active{transform:scale(.96)}
-.nub svg{width:14px;height:14px;overflow:visible}
-.nub path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .2s var(--ease-out)}
-.nub.arm path{stroke-dashoffset:0}
-.nud .nuk{color:var(--mut)}
 /* sort + pin */
-.ctl2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-12px 0 24px}
-.srt{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mut)}
-.srt select{font:inherit;font-size:12.5px;letter-spacing:0;text-transform:none;font-weight:700;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 8px;box-shadow:var(--sh1)}
-.pin{position:relative}
-.pin summary{list-style:none;cursor:pointer;font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--sh1)}
-.pin summary::-webkit-details-marker{display:none}
-.pin[open] summary{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 25%, var(--line))}
-.pinlist{position:absolute;z-index:25;top:calc(100% + 8px);left:0;min-width:232px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--sh2);padding:6px}
-.pinrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--fg)}
-.pinrow:hover{background:var(--chip)}
-.pinrow input{appearance:none;-webkit-appearance:none;margin:0;width:18px;height:18px;flex:none;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--fg) 30%, var(--line));background:var(--card);position:relative;cursor:pointer}
-.pinrow input:checked{background:var(--a);border-color:var(--a)}
-.pinrow input:checked:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(42deg)}
 /* empty state */
 .em{display:grid;justify-items:center;gap:6px;text-align:center;padding:56px 24px;color:var(--mut)}
 .em svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.6;fill:none;opacity:.45;margin-bottom:8px}
@@ -160,6 +148,7 @@ h1.mt{padding-right:.34em;margin-right:-.34em;flex:0 0 auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:430px){.gt{font-size:12px;letter-spacing:-.01em}}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1.2" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(255,255,255,.62)"/><circle cx="13" cy="3" r="1" fill="rgba(255,255,255,.62)"/><circle cx="18" cy="3" r="1" fill="rgba(255,255,255,.62)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(255,255,255,.62)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(255,255,255,.62)"/><circle cx="9" cy="1.8" r="1" fill="rgba(255,255,255,.62)"/><circle cx="15" cy="3.9" r="1" fill="rgba(255,255,255,.62)"/><circle cx="21" cy="2.1" r="1" fill="rgba(255,255,255,.62)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(255,255,255,.62)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
 <div class="w">
 <div class="top"><h1 class="mt">Study Tracker</h1><input id="nm" class="nm" placeholder="Your name" autocomplete="off" aria-label="Your name"><span id="gt" class="gt" role="button" tabindex="0" hidden></span></div>
@@ -169,9 +158,7 @@ h1.mt{padding-right:.34em;margin-right:-.34em;flex:0 0 auto}
 <div class="hst"><span class="gd"><span class="gm" aria-hidden="true"><i id="g1"></i><i id="g2"></i></span>Today <b id="tcnt">0</b> <span id="tgol">/ 2</span></span><span class="hs" id="hs1">·</span><span id="strk"></span></div>
 <div class="hft"><span id="hleft"></span><span id="hright"></span></div>
 </div>
-<div class="nu" id="nu"></div>
 <div class="ctl"><input type="search" id="q" class="q" placeholder="Search lectures" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search lectures"><label class="sw"><input type="checkbox" id="hd"><span>Hide done</span></label></div>
-<div class="ctl2"><label class="srt">Sort<select id="srt"><option value="order">Default order</option><option value="progress">Progress</option></select></label><details class="pin"><summary>Pin subjects</summary><div class="pinlist" id="pinlist"></div></details></div>
 <div id="list"></div>
 <div class="ft"><span id="ft"></span><span id="st" class="st"></span><button id="ex2" type="button">Export</button><button id="im2" type="button">Import</button><input id="impF" type="file" accept="application/json,.json" hidden><button id="sc2" type="button">Sync code</button></div>
 </div>
@@ -203,7 +190,7 @@ const D={
 const X={Anatomy:"#ef4444",Embryology:"#f472b6",Physiology:"#3b82f6",Histology:"#fbbf24",Biochemistry:"#22c55e",Genetics:"#fb923c",PCM:"#94a3b8"};
 const T=[["Lectures","Lectures",["Lectures"]]];
 const SEC=Object.keys(D).map(s=>({s,c:X[s],g:[["Lectures",D[s]]]}));
-const K="tracker-v3";let S={},M={t:0,f:"All",hd:0,cl:{},nm:"",sort:"order",pins:[]};
+const K="tracker-v3";let S={},M={t:0,f:"All",hd:0,cl:{},nm:""};
 try{M=Object.assign(M,JSON.parse(localStorage.getItem(K+"m")||"{}"));S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 if(!T[M.t])M.t=0;
 const SB_URL="https://oepjrytzzygirfuxtzmt.supabase.co",SB_KEY="sb_publishable_sAfDaYl0jFef9K_RIjaoHQ_xEwKeIUA";
@@ -211,29 +198,23 @@ let TK=localStorage.getItem(K+"tok");if(!TK||TK.length<32){TK=Array.from(crypto.
 let TS=+(localStorage.getItem(K+"ts")||0),pt=null;
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
 const rpc=(f,b)=>fetch(SB_URL+"/rest/v1/rpc/"+f,{method:"POST",headers:sbh,body:JSON.stringify(b)}).then(r=>{if(!r.ok)throw 0;return r.status==204?null:r.json()});
-const push=()=>rpc("put_progress",{p_token:TK,p_data:{v:2,S,nm:M.nm,set:{sort:M.sort||"order",pins:M.pins||[]},d:M.d||{}},p_ts:TS}).then(()=>cs("Saved online")).catch(()=>cs("Offline, saved on this device"));
+const push=()=>rpc("put_progress",{p_token:TK,p_data:{v:2,S,nm:M.nm,d:M.d||{}},p_ts:TS}).then(()=>cs("Saved online")).catch(()=>cs("Offline, saved on this device"));
 function cs(t){window.__sync=t;const e=$("ft");if(e)e.title=t;const q=$("st");if(q)q.textContent=t}
 const sv=(n)=>{try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(K+"m",JSON.stringify(M));if(n!==0){TS=Date.now();localStorage.setItem(K+"ts",TS);clearTimeout(pt);pt=setTimeout(push,800)}}catch(e){}};
 function pull(){rpc("get_progress",{p_token:TK}).then(a=>{const r=a&&a[0];if(!r){if(Object.keys(S).length)push();return}
-const rd=r.data||{},rS=rd.S||{},rSet=rd.set||{};
+const rd=r.data||{},rS=rd.S||{};
 if(TS===0&&Object.keys(S).length){S=Object.assign({},rS,S);if(rd.d)M.d=mergeDays(M.d,rd.d);TS=Date.now();localStorage.setItem(K+"ts",TS);sv(0);render();push();cs("Merged");return}
 if(r.ts>TS){S=rS;if(rd.nm!=null){M.nm=rd.nm;$("nm").value=M.nm}
-if(rSet.sort==="progress"||rSet.sort==="order")M.sort=rSet.sort;
-if(Array.isArray(rSet.pins))M.pins=rSet.pins;
 if(rd.d&&typeof rd.d==="object")M.d=mergeDays(M.d,rd.d);
-TS=r.ts;localStorage.setItem(K+"ts",TS);sv(0);paintName();paintSort();render();cs("Loaded from online")}
+TS=r.ts;localStorage.setItem(K+"ts",TS);sv(0);paintName();render();cs("Loaded from online")}
 else if(r.ts<TS){if(rd.d){M.d=mergeDays(M.d,rd.d);sv(0);paintDay()}push()}else cs("In sync")}).catch(()=>cs("Offline, saved on this device"))}
 function syncCode(){const c=prompt("Your sync code (copy it to use another device). To use a code from another device, paste it here:",TK);if(c&&c.trim().length>=32&&c.trim()!==TK){TK=c.trim();localStorage.setItem(K+"tok",TK);TS=0;localStorage.setItem(K+"ts",0);pull()}}
 const $=i=>document.getElementById(i),gs=(t,o)=>o.g.filter(x=>T[t][2].includes(x[0])),key=(s,g,i)=>s+"|"+g+"|"+i;
 function cnt(t,only){let n=0,d=0;for(const o of SEC){if(only&&o.s!==only)continue;for(const[g,l]of gs(t,o))l.forEach((_,i)=>{n++;if(S[key(o.s,g,i)])d++})}return[d,n]}
 const EMPTY='<div class="em"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg><b id="emT"></b><span id="emS"></span><button type="button" id="emB"></button></div>';
-function orderSubs(t){const pins=(M.pins||[]).filter(x=>SEC.some(o=>o.s===x));
-let list=SEC.filter(o=>gs(t,o).length);
-if(M.sort==="progress"){const p=o=>{const[d,n]=cnt(t,o.s);return n?d/n:0};list=list.slice().sort((a,b)=>p(a)-p(b))}
-if(pins.length){list=list.slice().sort((a,b)=>{const pa=pins.indexOf(a.s),pb=pins.indexOf(b.s);
-if(pa<0&&pb<0)return 0;if(pa<0)return 1;if(pb<0)return -1;return pa-pb})}
-return list}
+function orderSubs(t){return SEC.filter(o=>gs(t,o).length)}
 const GOAL=2;
+function binit(){if(window.__binit)return;window.__binit=1;document.body.classList.add("binit");setTimeout(()=>document.body.classList.remove("binit"),1900)}
 const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const todayK=()=>dk(new Date());
 function shiftK(k,n){const p=k.split("-").map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()+n);return dk(d)}
@@ -253,13 +234,6 @@ else{delete S[k];if(had&&M.d&&M.d[t])M.d[t]=Math.max(0,M.d[t]-1)}}
 function gw(){const h=new Date().getHours();return h<5?"Good night":h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function paintName(){const nm=(M.nm||"").trim(),gt=$("gt"),inp=$("nm");
 if(nm){gt.textContent=gw()+", "+nm;gt.hidden=false;inp.hidden=true}else{gt.hidden=true;inp.hidden=false}}
-function paintSort(){$("srt").value=M.sort==="progress"?"progress":"order";
-$("pinlist").innerHTML=SEC.map(o=>`<label class="pinrow" style="--a:${o.c}"><input type="checkbox" data-pin="${o.s}"${(M.pins||[]).includes(o.s)?" checked":""}><span>${o.s}</span></label>`).join("")}
-function paintNext(){const box=$("nu"),t=M.t,list=orderSubs(t);let hit=null;
-for(const o of list){for(const[g,l]of gs(t,o)){for(let i=0;i<l.length;i++){if(!S[key(o.s,g,i)]){hit={o,g,i,x:l[i]};break}}if(hit)break}if(hit)break}
-if(!hit){box.innerHTML=`<div class="nuin nud"><span class="nuk">Next up</span><div class="nut"><b style="color:var(--mut)">All done</b><span>Every lecture in this term is ticked.</span></div></div>`;return}
-const[a,b]=hit.x.split("|");
-box.innerHTML=`<div class="nuin" data-s="${hit.o.s}"><span class="nuk">Next up</span><div class="nut"><b>${hit.o.s}</b><span>${a}${b?" &middot; case on "+b:""}</span></div><button class="nub" type="button" data-k="${key(hit.o.s,hit.g,hit.i)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.6"/></svg><span>Mark done</span></button></div>`}
 function buildList(){const t=M.t,q=$("q").value.trim().toLowerCase();
 const subs=orderSubs(t);
 let h="",shownAll=0;
@@ -272,7 +246,7 @@ r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">$
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt">${o.s}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
+h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt">${o.s}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
 $("list").innerHTML=h||EMPTY;
 if(!shownAll)fillEmpty();
 }
@@ -303,12 +277,12 @@ rw.style.transition="height .28s var(--ease-io),opacity .2s var(--ease-out)";
 rw.style.height=to+"px";rw.style.opacity=open?"1":"0";
 clearTimeout(rw._t);
 rw._t=setTimeout(function(){rw.style.transition="none";rw.style.height="";rw.style.opacity="";if(!open)sc.classList.add("cl")},310)}
-function render(){buildList();updateStats();paintNext()}
+function render(){buildList();updateStats();binit()}
 $("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
 const row=e.target.closest(".r");
 setTick(k,e.target.checked);
 if(row)row.classList.toggle("d",e.target.checked);
-updateStats();sv();paintNext();
+updateStats();sv();
 if(M.hd)setTimeout(()=>{if(M.hd){buildList();updateStats()}},320)});
 $("list").addEventListener("click",e=>{const b=e.target.closest("#emB");
 if(b){const a=b.dataset.act;if(a==="q"){$("q").value="";render();$("q").focus()}else if(a==="hd"){$("hd").checked=false;M.hd=0;sv();render()}return}
@@ -321,14 +295,7 @@ $("nm").value=M.nm||"";$("nm").addEventListener("input",e=>{M.nm=e.target.value;
 $("nm").addEventListener("blur",()=>{M.nm=$("nm").value;sv();paintName()});
 $("gt").addEventListener("click",()=>{const i=$("nm");$("gt").hidden=true;i.hidden=false;i.focus();i.select()});
 $("gt").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("gt").click()}});
-$("srt").addEventListener("change",e=>{M.sort=e.target.value;sv();render()});
-$("pinlist").addEventListener("change",e=>{const k2=e.target.dataset.pin;if(!k2)return;M.pins=M.pins||[];
-if(e.target.checked){if(!M.pins.includes(k2))M.pins.push(k2)}else{M.pins=M.pins.filter(x=>x!==k2)}
-sv();render()});
-$("nu").addEventListener("click",e=>{const b=e.target.closest(".nub");if(!b||b.classList.contains("arm"))return;
-const k3=b.dataset.k;if(!k3)return;b.classList.add("arm");setTick(k3,true);sv();
-setTimeout(()=>{buildList();updateStats();paintNext()},240)});
-$("ex2").addEventListener("click",()=>{const d={v:2,app:"study-tracker",exportedAt:new Date().toISOString(),S,nm:M.nm||"",set:{sort:M.sort||"order",pins:M.pins||[]},d:M.d||{}};
+$("ex2").addEventListener("click",()=>{const d={v:2,app:"study-tracker",exportedAt:new Date().toISOString(),S,nm:M.nm||"",d:M.d||{}};
 const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));
 a.href=u;a.download="study-tracker-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();a.remove();
 setTimeout(()=>URL.revokeObjectURL(u),3000);cs("Exported")});
@@ -339,14 +306,13 @@ if(!d||typeof d!=="object"||!d.S||typeof d.S!=="object"){alert("That file does n
 const n=Object.keys(S).length;
 if(n&&!confirm("Replace your current progress ("+n+" ticked) with this backup? This cannot be undone.")){e.target.value="";return}
 S=d.S;if(typeof d.nm==="string"){M.nm=d.nm;$("nm").value=d.nm}
-if(d.set){if(d.set.sort==="progress"||d.set.sort==="order")M.sort=d.set.sort;if(Array.isArray(d.set.pins))M.pins=d.set.pins}
 M.d=mergeDays(M.d,d.d&&typeof d.d==="object"?d.d:null);
-TS=Date.now();localStorage.setItem(K+"ts",TS);sv();paintName();paintSort();render();push();cs("Imported");e.target.value=""};
+TS=Date.now();localStorage.setItem(K+"ts",TS);sv();paintName();render();push();cs("Imported");e.target.value=""};
 rd2.readAsText(f)});
 $("sc2").addEventListener("click",syncCode);
 const sbar=$("sbar"),heroEl=document.querySelector(".hero");
 let sTick=false;const sUpd=()=>{sTick=false;const b=heroEl.offsetTop+heroEl.offsetHeight;sbar.classList.toggle("on",window.scrollY>b-12)};
 const sReq=()=>{if(!sTick){sTick=true;requestAnimationFrame(sUpd)}};
 window.addEventListener("scroll",sReq,{passive:true});window.addEventListener("resize",sReq,{passive:true});sUpd();
-paintName();paintSort();render();pull();
+paintName();render();pull();
 </script></body></html>
