@@ -28,6 +28,11 @@ h1{margin:0;text-transform:uppercase;font-size:clamp(19px,calc(15.7vw - 30.3px),
 .nm:focus{border-bottom-color:color-mix(in srgb,var(--fg) 45%, transparent)}
 /* flat wordmark ink: titles only */
 .mt{font-family:var(--disp);text-transform:uppercase;font-weight:400;line-height:1.08;letter-spacing:.02em;padding:.3em .22em .24em;margin:-.3em -.22em -.24em;color:var(--ink);text-shadow:2px 2px 0 var(--shd)}
+.lt{display:inline;position:relative}
+@keyframes tstamp{0%{opacity:0;top:-.24em}55%{opacity:1}100%{opacity:1;top:0}}
+@keyframes tshade{from{text-shadow:2px 2px 0 transparent}to{text-shadow:2px 2px 0 var(--shd)}}
+.sc.ta:not(.tfin) .lt{animation:tstamp .3s var(--ease-out) backwards;animation-delay:calc(var(--i)*45ms)}
+.sc.ta:not(.tfin) .mt{animation:tshade .26s ease-out backwards;animation-delay:calc(var(--n)*45ms + 150ms)}
 [data-s="Anatomy"]{--ink:#c81e1e;--shd:#ebaeae}
 [data-s="Embryology"]{--ink:#be185d;--shd:#e8acc5}
 [data-s="Physiology"]{--ink:#1d4ed8;--shd:#aebff1}
@@ -88,7 +93,7 @@ h1.mt{padding-right:.34em;margin-right:-.34em;flex:0 0 auto}
 .sh b{text-transform:uppercase;font-size:var(--shfs);width:7.38em;white-space:nowrap;padding-left:.3em}
 .cn{grid-column:3;font-size:12.5px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .dn{grid-column:2;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:right;justify-self:end;white-space:nowrap}
-.pb{grid-column:1/-1;margin-top:11px;height:6px;border-radius:999px;background:color-mix(in srgb,var(--a) 15%, var(--line))}
+.pb{grid-column:1/-1;margin-top:11px;height:10px;border-radius:999px;background:color-mix(in srgb,var(--a) 15%, var(--line))}
 .pb i{position:relative;display:block;height:100%;width:0;border-radius:999px;overflow:hidden;background:var(--a);box-shadow:0 0 6px color-mix(in srgb,var(--a) 60%, transparent),0 0 14px color-mix(in srgb,var(--a) 32%, transparent);transition:width .45s var(--ease-out);animation:bglow 3.6s ease-in-out 1.1s infinite}
 body.binit .pb i{animation:bfill .8s var(--ease-io) backwards,bglow 3.6s ease-in-out 1.1s infinite}
 .sc:nth-of-type(2) .pb i{animation-delay:.06s,.06s}
@@ -98,8 +103,9 @@ body.binit .pb i{animation:bfill .8s var(--ease-io) backwards,bglow 3.6s ease-in
 .sc:nth-of-type(6) .pb i{animation-delay:.3s,.3s}
 .sc:nth-of-type(7) .pb i{animation-delay:.36s,.36s}
 .pmsvg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.pmr{animation:pmslide var(--sp,3s) linear infinite}
-@keyframes pmslide{from{transform:translateX(0)}to{transform:translateX(26px)}}
+.pmem{position:absolute;right:4px;top:0;height:10px;display:block;pointer-events:none}
+.pmm{animation:pmb var(--sp,3s) ease-in-out infinite}
+@keyframes pmb{0%,100%{opacity:1}50%{opacity:.74}}
 [data-s="Anatomy"]{--sp:2.6s}[data-s="Embryology"]{--sp:5.4s}[data-s="Physiology"]{--sp:1.5s}[data-s="Histology"]{--sp:7.5s}[data-s="Biochemistry"]{--sp:4.2s}[data-s="Genetics"]{--sp:3.2s}[data-s="PCM"]{--sp:1.1s}
 @keyframes bfill{from{width:0}}
 @keyframes bglow{0%,100%{box-shadow:0 0 6px color-mix(in srgb,var(--a) 60%, transparent),0 0 14px color-mix(in srgb,var(--a) 32%, transparent)}50%{box-shadow:0 0 9px color-mix(in srgb,var(--a) 80%, transparent),0 0 20px color-mix(in srgb,var(--a) 52%, transparent)}}
@@ -145,10 +151,10 @@ body.binit .pb i{animation:bfill .8s var(--ease-io) backwards,bglow 3.6s ease-in
 .ft .st{margin-left:auto;font-size:12px;text-align:right}
 .ft button{font-size:12.5px;font-weight:700;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;box-shadow:var(--sh1);transition:background .15s,border-color .15s}
 @media(hover:hover){.ft button:hover{background:var(--card2);border-color:color-mix(in srgb,var(--fg) 20%, var(--line))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:430px){.gt{font-size:12px;letter-spacing:-.01em}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1.2" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(255,255,255,.62)"/><circle cx="13" cy="3" r="1" fill="rgba(255,255,255,.62)"/><circle cx="18" cy="3" r="1" fill="rgba(255,255,255,.62)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(255,255,255,.62)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(255,255,255,.62)"/><circle cx="9" cy="1.8" r="1" fill="rgba(255,255,255,.62)"/><circle cx="15" cy="3.9" r="1" fill="rgba(255,255,255,.62)"/><circle cx="21" cy="2.1" r="1" fill="rgba(255,255,255,.62)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(255,255,255,.62)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(255,255,255,.62)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(255,255,255,.62)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(255,255,255,.62)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
+
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
 <div class="w">
 <div class="top"><h1 class="mt">Study Tracker</h1><input id="nm" class="nm" placeholder="Your name" autocomplete="off" aria-label="Your name"><span id="gt" class="gt" role="button" tabindex="0" hidden></span></div>
@@ -234,6 +240,19 @@ else{delete S[k];if(had&&M.d&&M.d[t])M.d[t]=Math.max(0,M.d[t]-1)}}
 function gw(){const h=new Date().getHours();return h<5?"Good night":h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
 function paintName(){const nm=(M.nm||"").trim(),gt=$("gt"),inp=$("nm");
 if(nm){gt.textContent=gw()+", "+nm;gt.hidden=false;inp.hidden=true}else{gt.hidden=true;inp.hidden=false}}
+const TSEEN=new Set();let TIO=null;
+function ttl(n){return[...n].map((c,i)=>`<span class="lt" style="--i:${i}">${c}</span>`).join("")}
+function tready(){const f=document.fonts;if(f&&f.ready&&f.status!=="loaded"){f.ready.then(function(){tinit()});return}tinit()}
+function tinit(){
+ if(RM&&RM.matches)return;
+ if(!TIO)TIO=new IntersectionObserver(es=>{es.forEach(e=>{const sc=e.target;if(!e.isIntersecting||TSEEN.has(sc.dataset.s))return;TSEEN.add(sc.dataset.s);sc.classList.add("ta");TIO.unobserve(sc)})},{threshold:.15});
+ TIO.disconnect();
+ const vh=innerHeight;
+ document.querySelectorAll("#list .sc").forEach(sc=>{const n=sc.dataset.s;
+  if(TSEEN.has(n)){sc.classList.add("ta","tfin");return}
+  const r=sc.getBoundingClientRect();
+  if(r.top<vh&&r.bottom>0){TSEEN.add(n);sc.classList.add("ta");return}
+  TIO.observe(sc)})}
 function buildList(){const t=M.t,q=$("q").value.trim().toLowerCase();
 const subs=orderSubs(t);
 let h="",shownAll=0;
@@ -246,8 +265,8 @@ r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">$
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt">${o.s}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
-$("list").innerHTML=h||EMPTY;
+h+=`<section class="sc${cl}${done?" done":""}${TSEEN.has(o.s)?" ta tfin":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt" style="--n:${o.s.length}">${ttl(o.s)}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%">${PM[o.s]||""}</i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
+$("list").innerHTML=h||EMPTY;tready();
 if(!shownAll)fillEmpty();
 }
 function fillEmpty(){const raw=$("q").value.trim(),hdOff=M.hd&&!raw;
@@ -264,6 +283,14 @@ sc.querySelector(".cn").textContent=sd+"/"+sn;sc.classList.toggle("done",done);
 const pb=sc.querySelector(".pb i");if(pb)pb.style.width=(sn?Math.round(sd/sn*100):0)+"%";
 const dn=sc.querySelector(".dn");if(dn)dn.hidden=!done});
 let all=0;T.forEach((_,i)=>all+=cnt(i)[1]);$("ft").textContent=all+" lectures · "+SEC.length+" subjects";paintDay()}
+const PM={
+Anatomy:'<svg class="pmsvg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><g class="pmm"><rect x="0" y="0" width="100" height="2.2" fill="#f7c948"/><rect x="0" y="7.8" width="100" height="2.2" fill="#f7c948"/><rect x="0" y="2.2" width="100" height="5.6" fill="#43060a" opacity=".9"/><rect x="0" y="4" width="100" height="2" fill="#ffefc4"/><path d="M1.8 0v10M98.2 0v10" stroke="#f7c948" stroke-width="3" vector-effect="non-scaling-stroke"/></g></svg>',
+Physiology:'<svg class="pmsvg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path class="pmm" d="M0 7.6 8 2.4 17 7.9 26 2.1 35 7.8 44 2.3 53 8.1 62 2 71 7.7 80 2.4 89 8 100 2.6" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linejoin="miter" vector-effect="non-scaling-stroke"/></svg>',
+Genetics:'<svg class="pmem" viewBox="0 0 14 10" style="width:14px" aria-hidden="true"><g class="pmm"><g stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round"><path d="M5 2.9 2.4 1.4.8.4M4.8 4.2 1.8 3.6.3 2.8M4.8 6.6 1.8 7.2.3 8M5.1 7.9 2.6 9.2 1.2 9.6"/><path d="M9 2.9 11.6 1.4 13.2.4M9.2 4.2 12.2 3.6 13.7 2.8M9.2 6.6 12.2 7.2 13.7 8M8.9 7.9 11.4 9.2 12.8 9.6"/></g><ellipse cx="7" cy="6.4" rx="2.3" ry="2.5" fill="#ffffff"/><ellipse cx="7" cy="2.9" rx="1.6" ry="1.5" fill="#ffffff"/></g></svg>',
+Histology:'<svg class="pmem" viewBox="0 0 12 10" style="width:12px" aria-hidden="true"><g class="pmm"><circle cx="6" cy="5" r="4.7" fill="#ffffff" opacity=".97"/><circle cx="6" cy="5" r="2.95" fill="none" stroke="#d9352f" stroke-width="1.9"/><circle cx="6" cy="5" r="1.2" fill="#ffffff"/></g></svg>',
+Biochemistry:'<svg class="pmem" viewBox="0 0 12 10" style="width:12px" aria-hidden="true"><g class="pmm"><path d="M6 .5l5.2 2.4v4.2L6 9.5.8 7.1V2.9z" fill="none" stroke="#ffe6a8" stroke-width="1.7" stroke-linejoin="miter"/><circle cx="6" cy="5" r="1.6" fill="#ffffff"/></g></svg>',
+Embryology:'<svg class="pmem" viewBox="0 0 14 10" style="width:14px" aria-hidden="true"><g class="pmm"><path d="M.8 8.8C4.4 8.8 5.6 2.4 11.6 2.4" stroke="#3a2418" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M7.4 5.4c.3-2 1.6-3 3.4-3.5" stroke="#3a2418" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="11.4" cy="2.1" rx="2.3" ry="1.5" fill="#8ef0a6" transform="rotate(-10 11.4 2.1)"/><ellipse cx="10.9" cy="7.3" rx="2.1" ry="1.4" fill="#6fd98a" transform="rotate(8 10.9 7.3)"/><ellipse cx="4.4" cy="4" rx="2" ry="1.3" fill="#8ef0a6" transform="rotate(-14 4.4 4)"/></g></svg>',
+PCM:'<svg class="pmem" viewBox="0 0 12 10" style="width:12px" aria-hidden="true"><g class="pmm"><circle cx="6" cy="5" r="4.5" fill="none" stroke="#f7c948" stroke-width="1.8" stroke-dasharray="2.6 1.8"/><circle cx="6" cy="5" r="2.4" fill="none" stroke="#ffe6a8" stroke-width="1.4"/><circle cx="6" cy="5" r="1.1" fill="#fff8dc"/></g></svg>'};
 const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)");
 function setOpen(sc,btn,open){const rw=sc.querySelector(".rw"),row=sc.querySelector(".row");
 btn.setAttribute("aria-expanded",open?"true":"false");
