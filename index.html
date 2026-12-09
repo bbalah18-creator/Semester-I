@@ -486,6 +486,11 @@ h1.mt .wmt{display:block;width:80%;text-align:center;font-family:ui-sans-serif,s
  }
 }
 /* hero + subject progress bars: green into silver, one metal across the page */
+@media(prefers-color-scheme:dark){
+.hpct{background:linear-gradient(98deg,#1fbd77 0%,#9ae0b4 42%,#8b9490 86%,#6d7874 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.hpct{color:#8b9490;-webkit-text-fill-color:#8b9490;background:none}}
+.hb i:after{display:none}
+}
 .hb i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 32%,#3fbd88 50%,#6b7672 68%,#8b9490 85%,#76817d 94%,#5f6a66 100%);
  box-shadow:0 0 12px rgba(31,189,119,.40),0 0 22px rgba(139,148,144,.14),inset -2px 0 0 rgba(139,148,144,.55)}
 .sbl i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 38%,#3fbd88 54%,#6b7672 72%,#8b9490 88%,#5f6a66 100%)}
