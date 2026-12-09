@@ -363,8 +363,7 @@ body{background:var(--bg);color:var(--fg)}
   radial-gradient(circle at 10px 10px,rgba(226,238,232,.55) 0 1px,rgba(0,0,0,.6) 1.5px,transparent 2.6px),
   radial-gradient(circle at calc(100% - 10px) 10px,rgba(226,238,232,.55) 0 1px,rgba(0,0,0,.6) 1.5px,transparent 2.6px),
   radial-gradient(circle at 10px calc(100% - 10px),rgba(226,238,232,.45) 0 1px,rgba(0,0,0,.6) 1.5px,transparent 2.6px),
-  radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),rgba(226,238,232,.45) 0 1px,rgba(0,0,0,.6) 1.5px,transparent 2.6px),
-  repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px);
+  radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),rgba(226,238,232,.45) 0 1px,rgba(0,0,0,.6) 1.5px,transparent 2.6px);
  opacity:.75}
 @media(prefers-color-scheme:light){.sc::after{opacity:.5;
  background-image:
@@ -544,6 +543,10 @@ h1.mt .wmt{display:block;width:80%;text-align:center;font-family:ui-sans-serif,s
 }
 @media(prefers-color-scheme:dark){.pb i{
  box-shadow:0 0 8px color-mix(in srgb,var(--t) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.40),inset -2px 0 0 rgba(139,148,144,.85)}
+.sc{background-image:
+ radial-gradient(130% 66% at 50% -18%,rgba(255,255,255,.10) 0%,rgba(255,255,255,.042) 32%,rgba(255,255,255,.012) 56%,transparent 76%),
+ linear-gradient(180deg,color-mix(in srgb,var(--t) 11%,transparent) 0%,color-mix(in srgb,var(--t) 4%,transparent) 44%,color-mix(in srgb,var(--t) 7%,transparent) 100%),
+ linear-gradient(180deg,var(--glass2),var(--glass))}
 .tk circle{stroke:color-mix(in srgb,var(--t) 45%,rgba(201,168,80,.55))}
 .tk input:checked~svg circle{fill:color-mix(in srgb,var(--t) 78%,#08160f);stroke:color-mix(in srgb,var(--t) 45%,#ffffff)}
 .sc .row .n{border-color:color-mix(in srgb,var(--t) 46%,rgba(170,188,178,.20));background:color-mix(in srgb,var(--t) 14%,rgba(180,200,190,.10));color:color-mix(in srgb,var(--t) 52%,var(--fg))}
