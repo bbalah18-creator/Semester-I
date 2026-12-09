@@ -494,6 +494,15 @@ h1.mt .wmt{display:block;width:80%;text-align:center;font-family:ui-sans-serif,s
   filter:drop-shadow(0 1px 0 rgba(255,255,255,.3)) drop-shadow(0 1px 2px rgba(10,30,22,.4)) drop-shadow(0 0 3px rgba(30,140,96,.18));
  }
 }
+/* hero + subject progress bars: green into silver, one metal across the page */
+.hb i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 34%,#3fbd88 52%,#9fd0b8 72%,#dbe6e1 88%,#f4f8f6 100%);
+ box-shadow:0 0 12px rgba(31,189,119,.40),0 0 22px rgba(214,228,221,.18),inset -2px 0 0 rgba(240,247,244,.95)}
+.sbl i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 40%,#3fbd88 58%,#9fd0b8 76%,#dbe6e1 90%,#f4f8f6 100%)}
+@media(prefers-color-scheme:light){
+ .hb i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 34%,#3fae86 52%,#7f9a8e 74%,#9fb0a8 88%,#bcc9c3 100%);
+  box-shadow:0 0 10px rgba(31,189,119,.30),inset -2px 0 0 rgba(110,128,120,.9)}
+ .sbl i{background:linear-gradient(90deg,#0a6b46 0%,#17a86a 40%,#3fae86 58%,#7f9a8e 76%,#9fb0a8 90%,#bcc9c3 100%)}
+}
 /* heading fit: the heavy serif runs wide, so give the title column room and cap the size */
 .sc .sh{--shfs:clamp(12.4px,3.9vw,15.2px);grid-template-columns:9.9em minmax(0,1fr) 2.95em auto;column-gap:10px}
 .sc .sh b{width:9.9em;letter-spacing:0}
