@@ -527,6 +527,49 @@ h1.mt .wmt{display:block;width:80%;text-align:center;font-family:ui-sans-serif,s
  .sc{border-color:var(--hair);box-shadow:inset 0 1px 0 var(--inner),var(--shadow)}
 }
 
+/* ---------- per-subject tinted glass: one hue per section, frost kept ---------- */
+[data-s="Anatomy"]{--t:#ef4444}
+[data-s="Embryology"]{--t:#d946ef}
+[data-s="Physiology"]{--t:#60a5fa}
+[data-s="Histology"]{--t:#fbbf24}
+[data-s="Biochemistry"]{--t:#4ade80}
+[data-s="Genetics"]{--t:#fb923c}
+[data-s="PCM"]{--t:#94a3b8}
+.sc{
+ background-image:
+  linear-gradient(180deg,color-mix(in srgb,var(--t) 11%,transparent) 0%,color-mix(in srgb,var(--t) 4%,transparent) 44%,color-mix(in srgb,var(--t) 7%,transparent) 100%),
+  linear-gradient(180deg,var(--glass2),var(--glass));
+ border-color:color-mix(in srgb,var(--t) 32%,var(--hair))}
+.sc .sh{
+ background-image:linear-gradient(180deg,color-mix(in srgb,var(--t) 27%,transparent),color-mix(in srgb,var(--t) 8%,transparent));
+ border-bottom-color:color-mix(in srgb,var(--t) 32%,rgba(170,188,178,.10))}
+.pb i{background-image:linear-gradient(90deg,color-mix(in srgb,var(--t) 50%,#05100a) 0%,color-mix(in srgb,var(--t) 92%,#0d2a1c) 40%,color-mix(in srgb,var(--t) 58%,#9fb0a8) 74%,#eef3f0 100%)}
+.tk circle{stroke:color-mix(in srgb,var(--t) 45%,rgba(201,168,80,.55))}
+.tk input:checked~svg circle{fill:color-mix(in srgb,var(--t) 78%,#08160f);stroke:color-mix(in srgb,var(--t) 45%,#ffffff)}
+.sc .row .n{border-color:color-mix(in srgb,var(--t) 46%,rgba(170,188,178,.20));background:color-mix(in srgb,var(--t) 14%,rgba(180,200,190,.10));color:color-mix(in srgb,var(--t) 52%,var(--fg))}
+.sc .row.d .n{border-color:color-mix(in srgb,var(--t) 52%,rgba(170,188,178,.22));background:color-mix(in srgb,var(--t) 24%,rgba(180,200,190,.12));color:color-mix(in srgb,var(--t) 58%,var(--fg))}
+.sc .r{border-top-color:color-mix(in srgb,var(--t) 15%,rgba(170,188,178,.12))}
+@media(prefers-color-scheme:light){
+ [data-s="Anatomy"]{--t:#b91c1c}
+ [data-s="Embryology"]{--t:#a21caf}
+ [data-s="Physiology"]{--t:#1d4ed8}
+ [data-s="Histology"]{--t:#a16207}
+ [data-s="Biochemistry"]{--t:#14713a}
+ [data-s="Genetics"]{--t:#c2410c}
+ [data-s="PCM"]{--t:#475569}
+ .sc{
+  background-image:
+   linear-gradient(180deg,color-mix(in srgb,var(--t) 14%,transparent) 0%,color-mix(in srgb,var(--t) 5%,transparent) 44%,color-mix(in srgb,var(--t) 9%,transparent) 100%),
+   linear-gradient(180deg,var(--glass2),var(--glass));
+  border-color:color-mix(in srgb,var(--t) 28%,var(--hair))}
+ .sc .sh{background-image:linear-gradient(180deg,color-mix(in srgb,var(--t) 25%,transparent),color-mix(in srgb,var(--t) 7%,transparent))}
+ .pb i{background-image:linear-gradient(90deg,color-mix(in srgb,var(--t) 70%,#0a1a12) 0%,var(--t) 42%,color-mix(in srgb,var(--t) 45%,#8d9a95) 74%,#c9d3ce 100%)}
+ .tk input:checked~svg circle{fill:var(--t);stroke:color-mix(in srgb,var(--t) 40%,#ffffff)}
+ .sc .row .n{border-color:color-mix(in srgb,var(--t) 40%,rgba(40,64,52,.20));background:color-mix(in srgb,var(--t) 10%,rgba(255,255,255,.55));color:color-mix(in srgb,var(--t) 62%,var(--fg))}
+ .sc .row.d .n{border-color:color-mix(in srgb,var(--t) 46%,rgba(40,64,52,.24));background:color-mix(in srgb,var(--t) 18%,rgba(255,255,255,.5));color:color-mix(in srgb,var(--t) 66%,var(--fg))}
+ .sc .r{border-top-color:color-mix(in srgb,var(--t) 14%,rgba(40,64,52,.16))}
+}
+
 </style></head><body><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(240,214,150,.40)" fill="none" stroke-width=".9" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(240,214,150,.36)"/><circle cx="13" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(240,214,150,.36)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(240,214,150,.36)"/><circle cx="9" cy="1.8" r="1" fill="rgba(240,214,150,.36)"/><circle cx="15" cy="3.9" r="1" fill="rgba(240,214,150,.36)"/><circle cx="21" cy="2.1" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(240,214,150,.36)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(240,214,150,.36)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
