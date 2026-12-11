@@ -51,26 +51,26 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 #nm{display:inline-block;max-width:100%;font:560 34px/1.04 var(--serif);background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;width:9ch;outline:none}
 .facts{margin:18px 0 0;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink2);font-variant-numeric:tabular-nums}
 .facts b{font-weight:500;color:var(--ink)}
-.gb{margin:28px 0 0;position:relative;height:18px}
-.gbt{position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);border-radius:1px;background:rgba(196,212,202,.10);box-shadow:inset 0 1px 0 rgba(0,0,0,.55)}
-.gbt i{position:absolute;left:0;top:50%;height:2px;width:0;transform:translateY(-50%);border-radius:1px;background:linear-gradient(180deg,#a9f7c4 0%,#54dd8b 45%,#2fbf6d 100%);box-shadow:0 0 12px 1px rgba(96,226,140,.8),0 0 34px 5px rgba(60,200,110,.32)}
-.gbt i::after{content:"";position:absolute;right:-3px;top:50%;width:8px;height:8px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#f4fff9 0%,rgba(160,255,200,.9) 40%,rgba(120,240,170,0) 74%);box-shadow:0 0 20px 5px rgba(120,240,170,.5)}
+.gb{margin:28px 0 0;position:relative;height:20px}
+.gbt{position:absolute;left:0;right:0;top:50%;height:9px;transform:translateY(-50%);border-top:1px solid rgba(196,212,202,.26);border-bottom:1px solid rgba(196,212,202,.26)}
+.gbt i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,rgba(190,255,214,.20) 0%,#8df5b8 42%,#43d17e 62%,rgba(47,191,109,.22) 100%);box-shadow:0 0 20px 0 rgba(96,226,140,.62),0 0 46px 6px rgba(60,200,110,.22)}
+.gbt i::after{content:"";position:absolute;right:-1px;top:-4px;bottom:-4px;width:1px;background:#f4fff9;box-shadow:0 0 11px 1px rgba(140,255,190,.9)}
 .ctl{margin:18px 0 0;display:flex;gap:22px;align-items:center}
 .t{font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
 #hd::before{content:"";width:9px;height:9px;border:1px solid var(--ink3);display:block;flex:0 0 auto}
 .t[aria-pressed="true"]{color:var(--ink)}
 #hd[aria-pressed="true"]::before{background:var(--ink3);border-color:var(--ink3)}
 /* running head */
-.rh{position:sticky;top:0;z-index:3;margin:0 -18px;padding:0 18px;background:#070906;border-bottom:1px solid var(--rule2)}
-.rh1,.rh2{display:flex;align-items:center;gap:12px;height:46px}
+.rh{position:sticky;top:0;z-index:3;margin:0 -18px;padding:0 18px;background:#070906;overflow:hidden;border-bottom:1px solid rgba(233,230,218,.12)}
+.rh::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--pw,0%);background:var(--t2);opacity:.15}
+.rh::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pw,0%) - 1px);width:1px;background:rgba(255,255,255,.72);box-shadow:0 0 9px 0 var(--t2)}
+.rh1,.rh2{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:52px}
 .rh1[hidden],.rh2[hidden]{display:none}
-.rhs{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
-.rhc{flex:0 0 auto;font:500 10.5px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
-.sb{position:relative;display:block;flex:0 0 auto;width:58px;height:7px;padding:1px;border-radius:1px;background:linear-gradient(180deg,rgba(216,225,232,.52) 0%,rgba(152,163,172,.34) 22%,rgba(74,84,92,.44) 52%,rgba(152,163,172,.30) 82%,rgba(92,102,110,.40) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.30)}
-.sb::before{content:"";position:absolute;inset:1px;background:linear-gradient(180deg,rgba(8,12,10,.92),rgba(3,5,4,.95))}
-.sb i{position:relative;display:block;height:100%;width:0;background:var(--t2);box-shadow:0 0 6px -1px var(--t2)}
-.sb i::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:1px;background:#fff;box-shadow:0 0 5px 1px var(--t2)}
-.sbtn{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;margin-right:-6px;color:var(--ink2)}
+.rn{flex:0 0 auto;font:500 10px/1 var(--mono);letter-spacing:.08em;color:var(--t2);font-variant-numeric:tabular-nums;opacity:.95}
+.rhs{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 14px/1 var(--serif);letter-spacing:.005em;color:var(--ink)}
+.sb{display:none}
+.rhc{flex:0 0 auto;font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbtn{flex:0 0 auto;width:30px;height:30px;margin-right:-6px;display:flex;align-items:center;justify-content:center;color:var(--ink2)}
 .sbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.4}
 #q{flex:1 1 auto;min-width:0;background:none;border:0;border-bottom:1px solid var(--rule);font:460 15px/1.2 var(--serif);padding:4px 0;outline:none;-webkit-appearance:none;appearance:none;border-radius:0}
 #q::placeholder{color:var(--ink3)}
@@ -155,7 +155,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 
 <div class="rh" id="rh">
   <div class="rh1" id="rh1">
-    <span class="rhs" id="rhS">&nbsp;</span>
+    <span class="rn" id="rhN"></span><span class="rhs" id="rhS">&nbsp;</span>
     <span class="sb" id="rhB" aria-hidden="true"><i id="rhBi"></i></span>
     <span class="rhc" id="rhC"></span>
     <button type="button" class="sbtn" id="sOpen" aria-label="Search lectures">
@@ -195,7 +195,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 <script>
 const D={"Anatomy": ["Anatomy Terminology", "Skeletal system", "Joints", "Introduction to nervous system", "Anatomical divisions of nervous system", "Digestive system", "Muscle & fascia", "Respiratory system", "CVS", "Lymphatic system", "Urinary system", "Neck vessels", "Scalp & face I (Soft tissue)", "Scalp & face II (Blood supply)", "Scalp & face III (Nerve supply)"], "Embryology": ["Male & female genital systems", "Gametogenesis", "Female cycles", "First week of development", "Second week of development", "Third week of development", "Folding & neural tube development", "Fetal membranes I (amnion-yolk sac)", "Fetal membranes II (chorion-U. cord)", "Placenta & twins"], "Physiology": ["Functional organization of human body & fluids", "Transport thorough cell membrane", "Intercellular connections", "Functional divisions of nervous system", "General characters of ANS", "Sympathetic NS to head & neck & disorders", "Sympathetic supply to thorax, abdomen, pelvis", "Parasympathetic supply to head, thorax, abdomen", "Higher control of ANS functions", "Functions of ANS under different conditions", "Cholinergic transmission & receptors", "Adrenergic transmission & receptors", "Equilibrium potential & Nernst equation", "Ionic basis & recording of action potentials", "Nerve fiber changes, types & excitability", "Synaptic transmission & postsynaptic potentials", "Physics of blood flow & vascular compliance", "Fluid filtration dynamics & interstitial drainage"], "Histology": ["Cell Structure 1 (Cell Membrane & Mitochondria)", "Cell Structure 2 (Ribosomes, ER, Golgi apparatus & Lysosomes)", "Cell Structure 3 (Cytoskeleton)", "Cell Structure 4 (Cell Inclusions & Nucleus)", "Cell Cycle & Cell Division", "Karyotyping-Structure & Classification of Chromosomes", "Epithelium (1)", "Epithelium (2)", "Connective Tissue (1)", "Connective Tissue (2)", "Nervous Tissue (1)", "Nervous Tissue (2)", "Skin (1)", "Skin (2)"], "Biochemistry": ["Monosaccharide", "Disaccharide and derived sugars", "Polysaccharide", "Fatty acid and simple lipid", "Derived lipid", "Compound lipid", "Amino acids", "Protein classifications", "Biochemistry of enzymes 1", "Biochemistry of enzymes 2", "Biomedical significance of enzymes", "Protein structure", "Protein folding and misfolding"], "Genetics": ["Nucleic acids", "DNA packaging", "Principle of heredity and family pedigree", "DNA replication", "Transcription", "Post-transcription modification", "Translation", "Regulation of protein synthesis and Post-translational modification", "DNA repair", "DNA mutations", "DNA mutations and cancer genetics"], "PCM": ["Introduction to Professionalism", "Social Accountability & Study Wellbeing", "Reflection & Regulation", "Introduction to medical ethics", "Physician’s duties & rights", "Informed consent", "Professional Secrecy (Confidentiality)", "E-professionalism & telemedicine", "Team Work", "Physician-Patient Communication", "Successful communication", "Conflict management", "Communication in cultural diversity", "Dealing with difficult personalities"]};
 const TINT={Anatomy:"#a3756a",Embryology:"#8f8098",Physiology:"#79899a",Histology:"#9d8f70",Biochemistry:"#7e8a76",Genetics:"#a3836c",PCM:"#8b8e89"};
-const TINT2={Anatomy:"#f87171",Embryology:"#f472b6",Physiology:"#60a5fa",Histology:"#fbbf24",Biochemistry:"#4ade80",Genetics:"#fb923c",PCM:"#94a3b8"};
+const TINT2={Anatomy:"#e2413b",Embryology:"#f472b6",Physiology:"#60a5fa",Histology:"#fbbf24",Biochemistry:"#4ade80",Genetics:"#fb923c",PCM:"#94a3b8"};
 const T=[["Lectures","Lectures",["Lectures"]]];
 const SEC=Object.keys(D).map(s=>({s,c:TINT[s]||"#9aa39a",c2:TINT2[s]||"#c9cdc4",g:[["Lectures",D[s]]]}));
 const ABBR={Anatomy:"AN",Embryology:"EM",Physiology:"PH",Histology:"HI",Biochemistry:"BI",Genetics:"GE",PCM:"PC"};
@@ -275,13 +275,14 @@ sc.classList.toggle("done",dn);
 const bar=sc.querySelector(".srule i");if(bar)bar.style.width=(sn?Math.round(sd/sn*100):0)+"%"});
 let all=0;SEC.forEach(o=>all+=cnt(t,o.s)[1]);$("ft").textContent=all+" lectures · "+SEC.length+" subjects";
 ixBar();rhNow();paintDay()}
-function rhNow(){const subs=[...$("list").querySelectorAll(".sub")];if(!subs.length){$("rhS").innerHTML="&nbsp;";$("rhC").textContent="";return}
+function rhNow(){const subs=[...$("list").querySelectorAll(".sub")];if(!subs.length){$("rhN").textContent="";$("rhS").innerHTML="&nbsp;";$("rhC").textContent="";return}
 let cur=subs[0],i=0;
 for(let j=0;j<subs.length;j++){const r=subs[j].getBoundingClientRect();if(r.top<=56)cur=subs[j]}
 i=subs.indexOf(cur);
 const[d,n]=cnt(M.t,cur.dataset.s);
-$("rhS").textContent=String(i+1).padStart(2,"0")+"  "+cur.dataset.s;
+$("rhN").textContent=String(i+1).padStart(2,"0");$("rhS").textContent=cur.dataset.s;
 $("rhC").textContent=d+"/"+n;const so=SEC.find(x=>x.s===cur.dataset.s),rb=$("rhB"),rbi=$("rhBi");if(so&&rb&&rbi){rb.style.setProperty("--t2",so.c2);rbi.style.width=(n?Math.round(d/n*100):0)+"%"}
+if(so){const R=$("rh");R.style.setProperty("--t2",so.c2);R.style.setProperty("--pw",(n?Math.round(d/n*100):0)+"%")}
 $("ix").querySelectorAll(".ixb").forEach(b=>b.classList.toggle("on",b.dataset.j===cur.dataset.s))}
 function setOpen(sc,btn,open){const rw=sc.querySelector(".rows");
 btn.setAttribute("aria-expanded",open?"true":"false");
