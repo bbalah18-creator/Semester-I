@@ -51,8 +51,11 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 #nm{display:inline-block;max-width:100%;font:560 34px/1.04 var(--serif);background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;width:9ch;outline:none}
 .facts{margin:18px 0 0;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink2);font-variant-numeric:tabular-nums}
 .facts b{font-weight:500;color:var(--ink)}
-.prule{margin:14px 0 0;height:1px;background:rgba(240,237,226,.11)}
-.prule i{display:block;height:1px;background:rgba(240,237,226,.52)}
+.gb{margin:22px 0 0;position:relative;padding:2px;background:linear-gradient(180deg,#eef3f5 0%,#b9c1c7 18%,#7d868d 46%,#5d666d 62%,#aeb7bd 84%,#8e979e 100%);border-radius:1px;box-shadow:0 1px 0 rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.85),0 10px 20px -12px rgba(0,0,0,.95)}
+.gbt{position:relative;height:27px;background:linear-gradient(180deg,rgba(12,20,17,.94),rgba(3,7,5,.97));box-shadow:inset 0 1px 0 rgba(198,226,210,.16),inset 0 -1px 0 rgba(0,0,0,.8);overflow:visible}
+.gbt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(103deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 16%,rgba(255,255,255,.06) 19%,rgba(255,255,255,0) 42%,rgba(255,255,255,.05) 74%,rgba(255,255,255,0) 88%)}
+.gbt i{position:relative;display:block;height:100%;width:0;background-image:linear-gradient(90deg,rgba(126,214,110,.30) 0%,rgba(156,238,98,.62) 45%,rgba(198,255,130,.80) 84%,#f2ffd2 96%,#ffffff 100%);box-shadow:0 0 20px 3px rgba(150,235,90,.30),inset 0 1px 0 rgba(240,255,225,.45),inset 0 -2px 6px rgba(20,60,10,.35)}
+.gbt i::after{content:"";position:absolute;top:-2px;right:-1px;width:2px;height:calc(100% + 4px);background:linear-gradient(180deg,#ffffff,#eaffc0 40%,#ffffff);box-shadow:0 0 14px 3px rgba(200,255,150,.75),0 0 4px 1px rgba(255,255,255,.9)}
 .ctl{margin:18px 0 0;display:flex;gap:22px;align-items:center}
 .t{font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
 #hd::before{content:"";width:9px;height:9px;border:1px solid var(--ink3);display:block;flex:0 0 auto}
@@ -84,7 +87,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .cv .cvd{display:block}.cv .cvr{display:none}
 .sub.cl .cv .cvd{display:none}.sub.cl .cv .cvr{display:block}
 .sn{font:500 10.5px/1 var(--mono);color:var(--t);opacity:.72;font-variant-numeric:tabular-nums}
-.st{font:600 26px/1.1 var(--serif);letter-spacing:-.005em;color:var(--t)}
+.st{font:600 26px/1.1 var(--serif);letter-spacing:-.005em;color:var(--t2)}
 .sc{font:500 11px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
 .sub.done .st{opacity:.72}
 .srule{margin:12px 0 0;height:2px;background:var(--track)}
@@ -138,7 +141,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
   </div>
   <h1 class="who"><button type="button" id="gt" title="Tap to change the name">George</button><input id="nm" hidden maxlength="24" aria-label="Your name"></h1>
   <p class="facts"><b id="hnum">0</b> of <b id="hden">0</b> marked &middot; <b id="left">0</b> left</p>
-  <div class="prule"><i id="beam"></i></div>
+  <div class="gb" id="gb" role="progressbar" aria-valuemin="0" aria-valuemax="95" aria-valuenow="0" aria-label="Register progress"><div class="gbt"><i id="beam"></i></div></div>
   <div class="ctl">
     <button type="button" id="hd" class="t" aria-pressed="false">Hide marked</button>
     <button type="button" id="gt2" class="t" hidden></button>
@@ -187,8 +190,9 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 <script>
 const D={"Anatomy": ["Anatomy Terminology", "Skeletal system", "Joints", "Introduction to nervous system", "Anatomical divisions of nervous system", "Digestive system", "Muscle & fascia", "Respiratory system", "CVS", "Lymphatic system", "Urinary system", "Neck vessels", "Scalp & face I (Soft tissue)", "Scalp & face II (Blood supply)", "Scalp & face III (Nerve supply)"], "Embryology": ["Male & female genital systems", "Gametogenesis", "Female cycles", "First week of development", "Second week of development", "Third week of development", "Folding & neural tube development", "Fetal membranes I (amnion-yolk sac)", "Fetal membranes II (chorion-U. cord)", "Placenta & twins"], "Physiology": ["Functional organization of human body & fluids", "Transport thorough cell membrane", "Intercellular connections", "Functional divisions of nervous system", "General characters of ANS", "Sympathetic NS to head & neck & disorders", "Sympathetic supply to thorax, abdomen, pelvis", "Parasympathetic supply to head, thorax, abdomen", "Higher control of ANS functions", "Functions of ANS under different conditions", "Cholinergic transmission & receptors", "Adrenergic transmission & receptors", "Equilibrium potential & Nernst equation", "Ionic basis & recording of action potentials", "Nerve fiber changes, types & excitability", "Synaptic transmission & postsynaptic potentials", "Physics of blood flow & vascular compliance", "Fluid filtration dynamics & interstitial drainage"], "Histology": ["Cell Structure 1 (Cell Membrane & Mitochondria)", "Cell Structure 2 (Ribosomes, ER, Golgi apparatus & Lysosomes)", "Cell Structure 3 (Cytoskeleton)", "Cell Structure 4 (Cell Inclusions & Nucleus)", "Cell Cycle & Cell Division", "Karyotyping-Structure & Classification of Chromosomes", "Epithelium (1)", "Epithelium (2)", "Connective Tissue (1)", "Connective Tissue (2)", "Nervous Tissue (1)", "Nervous Tissue (2)", "Skin (1)", "Skin (2)"], "Biochemistry": ["Monosaccharide", "Disaccharide and derived sugars", "Polysaccharide", "Fatty acid and simple lipid", "Derived lipid", "Compound lipid", "Amino acids", "Protein classifications", "Biochemistry of enzymes 1", "Biochemistry of enzymes 2", "Biomedical significance of enzymes", "Protein structure", "Protein folding and misfolding"], "Genetics": ["Nucleic acids", "DNA packaging", "Principle of heredity and family pedigree", "DNA replication", "Transcription", "Post-transcription modification", "Translation", "Regulation of protein synthesis and Post-translational modification", "DNA repair", "DNA mutations", "DNA mutations and cancer genetics"], "PCM": ["Introduction to Professionalism", "Social Accountability & Study Wellbeing", "Reflection & Regulation", "Introduction to medical ethics", "Physician’s duties & rights", "Informed consent", "Professional Secrecy (Confidentiality)", "E-professionalism & telemedicine", "Team Work", "Physician-Patient Communication", "Successful communication", "Conflict management", "Communication in cultural diversity", "Dealing with difficult personalities"]};
 const TINT={Anatomy:"#a3756a",Embryology:"#8f8098",Physiology:"#79899a",Histology:"#9d8f70",Biochemistry:"#7e8a76",Genetics:"#a3836c",PCM:"#8b8e89"};
+const TINT2={Anatomy:"#f87171",Embryology:"#f472b6",Physiology:"#60a5fa",Histology:"#fbbf24",Biochemistry:"#4ade80",Genetics:"#fb923c",PCM:"#94a3b8"};
 const T=[["Lectures","Lectures",["Lectures"]]];
-const SEC=Object.keys(D).map(s=>({s,c:TINT[s]||"#9aa39a",g:[["Lectures",D[s]]]}));
+const SEC=Object.keys(D).map(s=>({s,c:TINT[s]||"#9aa39a",c2:TINT2[s]||"#c9cdc4",g:[["Lectures",D[s]]]}));
 const ABBR={Anatomy:"AN",Embryology:"EM",Physiology:"PH",Histology:"HI",Biochemistry:"BI",Genetics:"GE",PCM:"PC"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"};
@@ -249,7 +253,7 @@ if(q&&!x.toLowerCase().includes(q))return;if(M.hd&&dn)return;shown++;shownAll++;
 rows+=`<label class="r${dn?" done":""}"><input type="checkbox" data-k="${k}"${dn?" checked":""} aria-label="${a.replace(/"/g,"&quot;")}"><span class="mk" aria-hidden="true"><svg viewBox="0 0 14 14"><path class="s1" d="M2.6 8.15l2.9 2.9 5.9-6.5"/><path class="s2" d="M2.6 7.3l2.9 2.9 5.9-6.5"/><path class="s3" d="M2.6 6.85l2.9 2.9 5.9-6.5"/></svg></span><span class="n">${String(i+1).padStart(2,"0")}</span><span class="tx">${a}${b?`<small>Case on ${b}</small>`:""}</span></label>`})}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sub${cl}${done?" done":""}" data-s="${o.s}" id="s-${o.s}" style="--t:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><span class="sn">${String(subs.indexOf(o)+1).padStart(2,"0")}</span><span class="st">${o.s}</span><span class="sc">${sd}/${sn}</span><span class="cv" aria-hidden="true"><svg class="cvd" viewBox="0 0 9 11"><path d="M1 3.2l3.5 3.6L8 3.2"/></svg><svg class="cvr" viewBox="0 0 9 11"><path d="M2.8 1.2l3.6 4.3-3.6 4.3"/></svg></span></button><div class="srule"><i style="width:${sn?Math.round(sd/sn*100):0}%"></i></div><div class="rows"${cl?" hidden":""}>${rows}</div></section>`}
+h+=`<section class="sub${cl}${done?" done":""}" data-s="${o.s}" id="s-${o.s}" style="--t:${o.c};--t2:${o.c2}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><span class="sn">${String(subs.indexOf(o)+1).padStart(2,"0")}</span><span class="st">${o.s}</span><span class="sc">${sd}/${sn}</span><span class="cv" aria-hidden="true"><svg class="cvd" viewBox="0 0 9 11"><path d="M1 3.2l3.5 3.6L8 3.2"/></svg><svg class="cvr" viewBox="0 0 9 11"><path d="M2.8 1.2l3.6 4.3-3.6 4.3"/></svg></span></button><div class="srule"><i style="width:${sn?Math.round(sd/sn*100):0}%"></i></div><div class="rows"${cl?" hidden":""}>${rows}</div></section>`}
 $("list").innerHTML=h||EMPTY;
 if(!shownAll)fillEmpty();
 ixBar();rhNow()}
@@ -259,7 +263,7 @@ $("emS").textContent=raw?'No lecture title matches "'+raw+'".':(hdOff?"Every lec
 const b=$("emB");if(raw){b.textContent="Clear search";b.dataset.act="q";b.hidden=false}else if(hdOff){b.textContent="Show marked";b.dataset.act="hd";b.hidden=false}else{b.hidden=true}}
 function updateStats(){const t=M.t,[d,n]=cnt(t),p=n?Math.round(d/n*100):0,left=n-d;
 $("hnum").textContent=d;$("hden").textContent=n;$("left").textContent=left;
-$("beam").style.width=p+"%";
+$("beam").style.width=p+"%";const gbEl=$("gb");if(gbEl){gbEl.setAttribute("aria-valuenow",String(d));gbEl.setAttribute("aria-valuemax",String(n))}
 $("list").querySelectorAll(".sub").forEach(sc=>{const[sd,sn]=cnt(t,sc.dataset.s),dn=sn>0&&sd===sn;
 const c=sc.querySelector(".sc");if(c)c.textContent=sd+"/"+sn;
 sc.classList.toggle("done",dn);
