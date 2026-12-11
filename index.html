@@ -30,6 +30,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .bg{position:fixed;inset:-120px;z-index:0;pointer-events:none;background:#18221a url("bg.jpg") 50% 26%/cover no-repeat;background-blend-mode:screen;filter:blur(17px) brightness(.66) saturate(1.10) contrast(.95)}
 .veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,8,5,.40) 0%,rgba(6,8,5,.27) 42%,rgba(6,8,5,.40) 100%)}
 .col{position:fixed;left:50%;transform:translateX(-50%);top:0;bottom:0;width:min(860px,100%);z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,9,6,0) 0%,rgba(7,9,6,.40) 20%,rgba(7,9,6,.44) 80%,rgba(7,9,6,0) 100%)}
+@media (min-width:861px){.sb{width:74px;height:8px}}
 @media (max-width:860px){.col{display:none}}
 .vig{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(135% 105% at 50% 40%,rgba(4,6,4,0) 62%,rgba(4,6,4,.34) 100%)}
 .gr{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -51,11 +52,10 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 #nm{display:inline-block;max-width:100%;font:560 34px/1.04 var(--serif);background:none;border:0;border-bottom:1px solid var(--rule);padding:0 0 2px;width:9ch;outline:none}
 .facts{margin:18px 0 0;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink2);font-variant-numeric:tabular-nums}
 .facts b{font-weight:500;color:var(--ink)}
-.gb{margin:22px 0 0;position:relative;padding:2px;background:linear-gradient(180deg,#eef3f5 0%,#b9c1c7 18%,#7d868d 46%,#5d666d 62%,#aeb7bd 84%,#8e979e 100%);border-radius:1px;box-shadow:0 1px 0 rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.85),0 10px 20px -12px rgba(0,0,0,.95)}
-.gbt{position:relative;height:27px;background:linear-gradient(180deg,rgba(12,20,17,.94),rgba(3,7,5,.97));box-shadow:inset 0 1px 0 rgba(198,226,210,.16),inset 0 -1px 0 rgba(0,0,0,.8);overflow:visible}
-.gbt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(103deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 16%,rgba(255,255,255,.06) 19%,rgba(255,255,255,0) 42%,rgba(255,255,255,.05) 74%,rgba(255,255,255,0) 88%)}
-.gbt i{position:relative;display:block;height:100%;width:0;background-image:linear-gradient(90deg,rgba(126,214,110,.30) 0%,rgba(156,238,98,.62) 45%,rgba(198,255,130,.80) 84%,#f2ffd2 96%,#ffffff 100%);box-shadow:0 0 20px 3px rgba(150,235,90,.30),inset 0 1px 0 rgba(240,255,225,.45),inset 0 -2px 6px rgba(20,60,10,.35)}
-.gbt i::after{content:"";position:absolute;top:-2px;right:-1px;width:2px;height:calc(100% + 4px);background:linear-gradient(180deg,#ffffff,#eaffc0 40%,#ffffff);box-shadow:0 0 14px 3px rgba(200,255,150,.75),0 0 4px 1px rgba(255,255,255,.9)}
+.gb{margin:28px 0 0;position:relative;height:18px}
+.gbt{position:absolute;left:0;right:0;top:50%;height:2px;transform:translateY(-50%);border-radius:1px;background:rgba(196,212,202,.10);box-shadow:inset 0 1px 0 rgba(0,0,0,.55)}
+.gbt i{position:absolute;left:0;top:50%;height:2px;width:0;transform:translateY(-50%);border-radius:1px;background:linear-gradient(180deg,#a9f7c4 0%,#54dd8b 45%,#2fbf6d 100%);box-shadow:0 0 12px 1px rgba(96,226,140,.8),0 0 34px 5px rgba(60,200,110,.32)}
+.gbt i::after{content:"";position:absolute;right:-3px;top:50%;width:8px;height:8px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#f4fff9 0%,rgba(160,255,200,.9) 40%,rgba(120,240,170,0) 74%);box-shadow:0 0 20px 5px rgba(120,240,170,.5)}
 .ctl{margin:18px 0 0;display:flex;gap:22px;align-items:center}
 .t{font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);padding:6px 0;border-bottom:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
 #hd::before{content:"";width:9px;height:9px;border:1px solid var(--ink3);display:block;flex:0 0 auto}
@@ -67,6 +67,10 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .rh1[hidden],.rh2[hidden]{display:none}
 .rhs{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
 .rhc{flex:0 0 auto;font:500 10.5px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+.sb{position:relative;display:block;flex:0 0 auto;width:58px;height:7px;padding:1px;border-radius:1px;background:linear-gradient(180deg,rgba(216,225,232,.52) 0%,rgba(152,163,172,.34) 22%,rgba(74,84,92,.44) 52%,rgba(152,163,172,.30) 82%,rgba(92,102,110,.40) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.30)}
+.sb::before{content:"";position:absolute;inset:1px;background:linear-gradient(180deg,rgba(8,12,10,.92),rgba(3,5,4,.95))}
+.sb i{position:relative;display:block;height:100%;width:0;background:var(--t2);box-shadow:0 0 6px -1px var(--t2)}
+.sb i::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:1px;background:#fff;box-shadow:0 0 5px 1px var(--t2)}
 .sbtn{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;margin-right:-6px;color:var(--ink2)}
 .sbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.4}
 #q{flex:1 1 auto;min-width:0;background:none;border:0;border-bottom:1px solid var(--rule);font:460 15px/1.2 var(--serif);padding:4px 0;outline:none;-webkit-appearance:none;appearance:none;border-radius:0}
@@ -90,8 +94,10 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .st{font:600 26px/1.1 var(--serif);letter-spacing:-.005em;color:var(--t2)}
 .sc{font:500 11px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
 .sub.done .st{opacity:.72}
-.srule{margin:12px 0 0;height:2px;background:var(--track)}
-.srule i{display:block;height:2px;background:var(--t);opacity:.72}
+.srule{position:relative;margin:11px 0 0;height:6px;padding:1px;border-radius:1px;background:linear-gradient(180deg,rgba(214,224,231,.30),rgba(120,132,140,.22) 45%,rgba(200,212,220,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 7px -6px rgba(0,0,0,.9)}
+.srule::before{content:"";position:absolute;inset:1px;background:rgba(5,9,7,.72)}
+.srule i{position:relative;display:block;height:100%;width:0;background:var(--t2);box-shadow:0 0 7px -1px var(--t2)}
+.srule i::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:1px;background:#fff;box-shadow:0 0 6px 1px var(--t2)}
 .rows{margin:0}
 .r{display:grid;grid-template-columns:18px 24px 1fr;column-gap:11px;align-items:center;min-height:64px;padding:14px 0;border-top:1px solid var(--rule2);position:relative;cursor:pointer}
 .rows .r:first-child{border-top:0}
@@ -152,6 +158,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 <div class="rh" id="rh">
   <div class="rh1" id="rh1">
     <span class="rhs" id="rhS">&nbsp;</span>
+    <span class="sb" id="rhB" aria-hidden="true"><i id="rhBi"></i></span>
     <span class="rhc" id="rhC"></span>
     <button type="button" class="sbtn" id="sOpen" aria-label="Search lectures">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"></circle><path d="M10.4 10.4L14 14"></path></svg>
@@ -276,7 +283,7 @@ for(let j=0;j<subs.length;j++){const r=subs[j].getBoundingClientRect();if(r.top<
 i=subs.indexOf(cur);
 const[d,n]=cnt(M.t,cur.dataset.s);
 $("rhS").textContent=String(i+1).padStart(2,"0")+"  "+cur.dataset.s;
-$("rhC").textContent=d+"/"+n;
+$("rhC").textContent=d+"/"+n;const so=SEC.find(x=>x.s===cur.dataset.s),rb=$("rhB"),rbi=$("rhBi");if(so&&rb&&rbi){rb.style.setProperty("--t2",so.c2);rbi.style.width=(n?Math.round(d/n*100):0)+"%"}
 $("ix").querySelectorAll(".ixb").forEach(b=>b.classList.toggle("on",b.dataset.j===cur.dataset.s))}
 function setOpen(sc,btn,open){const rw=sc.querySelector(".rows");
 btn.setAttribute("aria-expanded",open?"true":"false");
