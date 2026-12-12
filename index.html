@@ -368,7 +368,7 @@ h1.mt{text-shadow:0 -1px 0 rgba(255,247,220,.28),2px 2px 0 var(--shd),0 0 18px r
 <div class="hrow"><div class="hcnt"><b id="hnum" class="fig">0</b><span id="hden">/ <span class="fig">95</span> lectures</span></div><div class="hpct" id="pct">0%</div></div>
 <div class="hb"><i id="hb"></i></div>
 <div class="hst"><span class="gd"><span class="gm" aria-hidden="true"><i id="g1"></i><i id="g2"></i></span>Today <b id="tcnt" class="fig">0</b> <span id="tgol" class="fig">/ 2</span></span><span class="hs" id="hs1">·</span><span id="strk"></span></div>
-<div class="hft"><span id="hleft"></span><span id="hright"></span></div>
+<div class="hft"><span id="hleft"></span></div>
 </div>
 <div class="ctl"><input type="search" id="q" class="q" placeholder="Search lectures" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search lectures"><label class="sw"><input type="checkbox" id="hd"><span>Hide done</span></label></div>
 <div id="list"></div>
@@ -469,8 +469,7 @@ const b=$("emB");if(raw){b.textContent="Clear search";b.dataset.act="q"}else if(
 function updateStats(){const t=M.t,[d,n]=cnt(t),p=n?Math.round(d/n*100):0,left=n-d;
 $("pct").textContent=p+"%";$("hnum").textContent=d;$("hden").innerHTML='/ <span class="fig">'+n+'</span> lectures';
 $("hb").style.width=p+"%";$("hb").style.minWidth=p>0?"14px":"0";
-$("hleft").innerHTML=left===0?'All <span class="fig">'+n+'</span> lectures done':'<span class="fig">'+left+'</span> lecture'+(left===1?"":"s")+" left";$("hright").innerHTML='<span class="fig">'+SEC.length+'</span> subjects';
-$("snum").textContent=d;$("sden").textContent=n;$("spct").textContent=p+"%";$("sline").style.width=p+"%";
+$("hleft").innerHTML=left===0?'All <span class="fig">'+n+'</span> lectures done':'<span class="fig">'+left+'</span> lecture'+(left===1?"":"s")+" left";$("snum").textContent=d;$("sden").textContent=n;$("spct").textContent=p+"%";$("sline").style.width=p+"%";
 $("list").querySelectorAll(".sc").forEach(sc=>{const[sd,sn]=cnt(t,sc.dataset.s),done=sn>0&&sd===sn;
 sc.querySelector(".cn").textContent=sd+"/"+sn;sc.classList.toggle("done",done);
 const pb=sc.querySelector(".pb i");if(pb)pb.style.width=(sn?Math.round(sd/sn*100):0)+"%";
