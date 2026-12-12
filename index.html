@@ -69,7 +69,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 #q::-webkit-search-cancel-button{display:none}
 .sclose{flex:0 0 auto;font:400 15px/1 var(--serif);color:var(--ink2);padding:11px 2px 7px 8px}
 /* contents */
-.ix{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px;padding:12px 0 0}
+.ix{display:flex;justify-content:space-between;align-items:center;margin:26px 0 0;padding:12px 0 0}
 .ixb{font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink3);padding:8px 2px;border-bottom:2px solid transparent}
 /* subject */
 .sub{padding:40px 0 0;scroll-margin-top:14px}
@@ -112,13 +112,11 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .em span{display:block;margin:6px 0 0;font:400 10.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--ink2);max-width:30ch}
 .em button{margin:14px 0 0;font:400 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink3);padding-bottom:4px}
 /* study log */
-.log{margin:32px 0 0;padding:0 0 2px}
+.log{margin:20px 0 0;padding:0 0 2px}
 .lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .lht{font:500 9.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
 .lhd{font:400 9px/1 var(--mono);letter-spacing:.10em;text-transform:uppercase;color:var(--ink3)}
 .lg{margin:11px 0 0}
-.lr{display:grid;grid-template-columns:18px 1fr;column-gap:10px;align-items:center;margin:0 0 4px}
-.ln{font:400 8.5px/1 var(--mono);letter-spacing:.08em;color:var(--ink3)}
 .lc{display:grid;grid-template-columns:repeat(21,1fr);gap:4px}
 .sq{aspect-ratio:1/1;border-radius:1px;background:rgba(240,237,226,.07)}
 .lnote{margin:10px 0 0;font:400 9.5px/1.55 var(--mono);letter-spacing:.02em;color:var(--ink3)}
@@ -153,13 +151,13 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 </header>
 
 
+<nav class="ix" id="ix" aria-label="Subjects"></nav>
+
 <section class="log" aria-label="Study log">
   <div class="lh"><span class="lht">Study log</span><span class="lhd" id="lhd"></span></div>
   <div class="lg" id="lg"></div>
   <p class="lnote" id="lnote"></p>
 </section>
-
-<nav class="ix" id="ix" aria-label="Subjects"></nav>
 
 <div id="list"></div>
 
@@ -267,12 +265,13 @@ if(rw)rw.hidden=!open}
 function logDays(){const out=[],n=new Date();for(let i=20;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);out.push(dk(d))}return out}
 function paintLog(){const days=logDays(),L=M.L||{};
 let h="";
-for(const o of SEC){const ab=String(SEC.indexOf(o)+1).padStart(2,"0");let cells="",tot=0;
-for(const d of days){const c=(L[d]&&L[d][o.s])||0;tot+=c;
-const a=c>=3?.55:c===2?.32:c===1?.16:0;
-const bg=c?hexA(o.c,a):"";
-cells+=`<span class="sq"${bg?` style="background:${bg}"`:""} title="${fmtD(d)} · ${c?c+(c===1?" lecture":" lectures"):"nothing"}"></span>`}
-h+=`<div class="lr"><span class="ln">${ab}</span><span class="lc" aria-label="${o.s}: ${tot} marked in the last 21 days">${cells}</span></div>`}
+const ord=s2=>{const i=SEC.findIndex(o=>o.s===s2);return i<0?99:i};
+for(const d of days){const day=L[d]||{},subs=Object.keys(day).filter(s2=>day[s2]>0).sort((a,b)=>ord(a)-ord(b)),n=subs.length;
+let bg="",txt="nothing";
+if(n===1){const s2=subs[0],c=day[s2];bg=hexA(TINT2[s2]||"#c9cdc4",c>=3?1:c===2?.78:.58);txt=s2+" · "+c+(c===1?" lecture":" lectures")}
+else if(n>1){bg="linear-gradient(90deg,"+subs.map((s2,i)=>hexA(TINT2[s2]||"#c9cdc4",.82)+" "+(i/n*100).toFixed(2)+"% "+(((i+1)/n*100)).toFixed(2)+"%").join(",")+")";txt=subs.map(s2=>s2+" "+day[s2]).join(" · ")}
+h+=`<span class="sq"${bg?` style="background:${bg}"`:""} title="${fmtD(d)} · ${txt}" aria-label="${fmtD(d)}: ${txt}"></span>`}
+h=`<span class="lc">${h}</span>`
 $("lg").innerHTML=h;
 $("lhd").textContent=fmtD(days[0])+" — "+fmtD(days[days.length-1]);
 const ks=Object.keys(L).filter(d=>{const s2=L[d];return s2&&Object.keys(s2).some(k=>s2[k]>0)}).sort();
