@@ -345,15 +345,29 @@ h1.mt{text-shadow:0 -1px 0 rgba(255,247,220,.28),2px 2px 0 var(--shd),0 0 18px r
  .sw input:checked{background:linear-gradient(180deg,#0f7a4d,#0b5c3a);border-color:#7a5d18}
  h1.mt{text-shadow:0 -1px 0 rgba(255,255,255,.55),2px 2px 0 var(--shd),0 0 16px rgba(13,122,74,.14)}
 }
+
+/* drop cap: the subject's own colour on the first letter */
+[data-s="Anatomy"]{--sc:#c81e1e}[data-s="Embryology"]{--sc:#be185d}[data-s="Physiology"]{--sc:#1d4ed8}[data-s="Histology"]{--sc:#a16207}[data-s="Biochemistry"]{--sc:#14713a}[data-s="Genetics"]{--sc:#c2410c}[data-s="PCM"]{--sc:#475569}
+.sh b .fl{color:var(--sc);font-size:1.24em;line-height:1;display:inline-block;vertical-align:-.055em;margin-right:.015em;text-shadow:2px 2px 0 var(--shd)}
+@media(prefers-color-scheme:dark){
+[data-s="Anatomy"]{--sc:#f87171}[data-s="Embryology"]{--sc:#f472b6}[data-s="Physiology"]{--sc:#60a5fa}[data-s="Histology"]{--sc:#fbbf24}[data-s="Biochemistry"]{--sc:#4ade80}[data-s="Genetics"]{--sc:#fb923c}[data-s="PCM"]{--sc:#94a3b8}
+.sh b .fl{text-shadow:2px 2px 0 var(--shd),0 0 16px color-mix(in srgb,var(--sc) 42%, transparent)}
+}
+
+/* luxury figures in the hero card */
+.fig{font-family:"Cinzel Decorative","Avengeance Heroic",system-ui,sans-serif;font-weight:700;font-variant-numeric:lining-nums tabular-nums}
+#hnum{font-family:"Cinzel Decorative","Avengeance Heroic",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.hpct{font-family:"Cinzel Decorative","Avengeance Heroic",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.hst .fig,.hft .fig{letter-spacing:.02em;font-size:1.12em}
 </style></head><body><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(240,214,150,.40)" fill="none" stroke-width=".9" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(240,214,150,.36)"/><circle cx="13" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(240,214,150,.36)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(240,214,150,.36)"/><circle cx="9" cy="1.8" r="1" fill="rgba(240,214,150,.36)"/><circle cx="15" cy="3.9" r="1" fill="rgba(240,214,150,.36)"/><circle cx="21" cy="2.1" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(240,214,150,.36)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(240,214,150,.36)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
 <div class="w">
 <div class="top"><h1 class="mt">Study Tracker</h1><input id="nm" class="nm" placeholder="Enter your designation" autocomplete="off" aria-label="Your designation"><span id="gt" class="gt" role="button" tabindex="0" hidden></span></div>
 <div class="hero">
-<div class="hrow"><div class="hcnt"><b id="hnum">0</b><span id="hden">/ 95 lectures</span></div><div class="hpct" id="pct">0%</div></div>
+<div class="hrow"><div class="hcnt"><b id="hnum" class="fig">0</b><span id="hden">/ <span class="fig">95</span> lectures</span></div><div class="hpct" id="pct">0%</div></div>
 <div class="hb"><i id="hb"></i></div>
-<div class="hst"><span class="gd"><span class="gm" aria-hidden="true"><i id="g1"></i><i id="g2"></i></span>Today <b id="tcnt">0</b> <span id="tgol">/ 2</span></span><span class="hs" id="hs1">·</span><span id="strk"></span></div>
+<div class="hst"><span class="gd"><span class="gm" aria-hidden="true"><i id="g1"></i><i id="g2"></i></span>Today <b id="tcnt" class="fig">0</b> <span id="tgol" class="fig">/ 2</span></span><span class="hs" id="hs1">·</span><span id="strk"></span></div>
 <div class="hft"><span id="hleft"></span><span id="hright"></span></div>
 </div>
 <div class="ctl"><input type="search" id="q" class="q" placeholder="Search lectures" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search lectures"><label class="sw"><input type="checkbox" id="hd"><span>Hide done</span></label></div>
@@ -424,7 +438,7 @@ function paintDay(){const t=todayK(),c=(M.d&&M.d[t])||0,st=streak();
 $("tcnt").textContent=c;$("tgol").textContent="/ "+GOAL;
 $("g1").className=c>=1?"f":"";$("g2").className=c>=GOAL?"f":"";
 const e=$("strk"),sep=$("hs1");
-if(M.d){e.textContent=st>0?st+"-day streak":"No streak yet";e.hidden=false;sep.hidden=false}
+if(M.d){e.innerHTML=st>0?'<span class="fig">'+st+'</span>-day streak':"No streak yet";e.hidden=false;sep.hidden=false}
 else{e.textContent="";e.hidden=true;sep.hidden=true}}
 function setTick(k,on){const had=!!S[k],t=todayK();
 if(on){S[k]=1;if(!had){M.d=M.d||{};M.d[t]=(M.d[t]||0)+1}}
@@ -444,7 +458,7 @@ r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">$
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt">${o.s}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
+h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt"><span class="fl">${o.s[0]}</span>${o.s.slice(1)}</b><span class="dn"${done?"":" hidden"}>done</span><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
 $("list").innerHTML=h||EMPTY;
 if(!shownAll)fillEmpty();
 }
@@ -453,9 +467,9 @@ $("emT").textContent=raw?"No lectures match":(hdOff?"All done here":"Nothing to 
 $("emS").textContent=raw?'Nothing found for "'+raw+'".':(hdOff?"Everything left is already ticked. Show done to see it.":"");
 const b=$("emB");if(raw){b.textContent="Clear search";b.dataset.act="q"}else if(hdOff){b.textContent="Show done";b.dataset.act="hd"}else{b.hidden=true}}
 function updateStats(){const t=M.t,[d,n]=cnt(t),p=n?Math.round(d/n*100):0,left=n-d;
-$("pct").textContent=p+"%";$("hnum").textContent=d;$("hden").textContent="/ "+n+" lectures";
+$("pct").textContent=p+"%";$("hnum").textContent=d;$("hden").innerHTML='/ <span class="fig">'+n+'</span> lectures';
 $("hb").style.width=p+"%";$("hb").style.minWidth=p>0?"14px":"0";
-$("hleft").textContent=left===0?"All "+n+" lectures done":left+" lecture"+(left===1?"":"s")+" left";$("hright").textContent=SEC.length+" subjects";
+$("hleft").innerHTML=left===0?'All <span class="fig">'+n+'</span> lectures done':'<span class="fig">'+left+'</span> lecture'+(left===1?"":"s")+" left";$("hright").innerHTML='<span class="fig">'+SEC.length+'</span> subjects';
 $("snum").textContent=d;$("sden").textContent=n;$("spct").textContent=p+"%";$("sline").style.width=p+"%";
 $("list").querySelectorAll(".sc").forEach(sc=>{const[sd,sn]=cnt(t,sc.dataset.s),done=sn>0&&sd===sn;
 sc.querySelector(".cn").textContent=sd+"/"+sn;sc.classList.toggle("done",done);
