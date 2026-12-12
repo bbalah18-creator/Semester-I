@@ -87,7 +87,7 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .sc{font:500 11px/1 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
 .sub.done .st{opacity:.72}
 .srule{position:relative;margin:4px 0 0;height:6px;padding:1px;border-radius:1px;background:linear-gradient(180deg,rgba(214,224,231,.30),rgba(120,132,140,.22) 45%,rgba(200,212,220,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 7px -6px rgba(0,0,0,.9)}
-.srule::before{content:"";position:absolute;inset:1px;background:rgba(5,9,7,.72)}
+.srule::before{content:"";position:absolute;inset:1px;background:rgba(233,230,218,.10)}
 .srule i{position:relative;display:block;height:100%;width:0;background:var(--t2);box-shadow:0 0 7px -1px var(--t2)}
 .srule i::after{content:"";position:absolute;right:-1px;top:-1px;bottom:-1px;width:1px;background:#fff;box-shadow:0 0 6px 1px var(--t2)}
 .rows{margin:0}
@@ -111,15 +111,6 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 .em b{display:block;font:500 19px/1.2 var(--serif)}
 .em span{display:block;margin:6px 0 0;font:400 10.5px/1.6 var(--mono);letter-spacing:.04em;color:var(--ink2);max-width:30ch}
 .em button{margin:14px 0 0;font:400 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink3);padding-bottom:4px}
-/* study log */
-.log{margin:20px 0 0;padding:0 0 2px}
-.lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.lht{font:500 9.5px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
-.lhd{font:400 9px/1 var(--mono);letter-spacing:.10em;text-transform:uppercase;color:var(--ink3)}
-.lg{margin:11px 0 0}
-.lc{display:grid;grid-template-columns:repeat(21,1fr);gap:4px}
-.sq{aspect-ratio:1/1;border-radius:1px;background:rgba(240,237,226,.07)}
-.lnote{margin:10px 0 0;font:400 9.5px/1.55 var(--mono);letter-spacing:.02em;color:var(--ink3)}
 /* footer */
 .ft{margin:64px 0 0;padding:28px 0 0;border-top:1px solid var(--rule)}
 .fctl{display:flex;gap:20px;flex-wrap:wrap}
@@ -153,12 +144,6 @@ button{background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointe
 
 <nav class="ix" id="ix" aria-label="Subjects"></nav>
 
-<section class="log" aria-label="Study log">
-  <div class="lh"><span class="lht">Study log</span><span class="lhd" id="lhd"></span></div>
-  <div class="lg" id="lg"></div>
-  <p class="lnote" id="lnote"></p>
-</section>
-
 <div id="list"></div>
 
 <footer class="ft">
@@ -183,9 +168,7 @@ const T=[["Lectures","Lectures",["Lectures"]]];
 const SEC=Object.keys(D).map(s=>({s,c:TINT[s]||"#9aa39a",c2:TINT2[s]||"#c9cdc4",g:[["Lectures",D[s]]]}));
 const ABBR={Anatomy:"AN",Embryology:"EM",Physiology:"PH",Histology:"HI",Biochemistry:"BI",Genetics:"GE",PCM:"PC"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-const mixG=(h,k)=>{const n=parseInt(h.slice(1),16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;const m=(v,gv)=>Math.round(v*k+gv*(1-k));return "#"+[m(r,7),m(g,9),m(b,6)].map(v=>v.toString(16).padStart(2,"0")).join("")};
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")"};
-const fmtD=k=>{const p=k.split("-");return p[2].replace(/^0/,"")+" "+MON[+p[1]-1]};
 const GOAL=2;
 const K="tracker-v3";let S={},M={t:0,f:"All",hd:0,cl:{},nm:""};
 try{M=Object.assign(M,JSON.parse(localStorage.getItem(K+"m")||"{}"));S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
@@ -242,7 +225,7 @@ if(q&&!x.toLowerCase().includes(q))return;if(M.hd&&dn)return;shown++;shownAll++;
 rows+=`<label class="r${dn?" done":""}"><input type="checkbox" data-k="${k}"${dn?" checked":""} aria-label="${a.replace(/"/g,"&quot;")}"><span class="mk" aria-hidden="true"><svg viewBox="0 0 14 14"><path class="s1" d="M2.6 8.15l2.9 2.9 5.9-6.5"/><path class="s2" d="M2.6 7.3l2.9 2.9 5.9-6.5"/><path class="s3" d="M2.6 6.85l2.9 2.9 5.9-6.5"/></svg></span><span class="n">${String(i+1).padStart(2,"0")}</span><span class="tx">${a}${b?`<small>Case on ${b}</small>`:""}</span></label>`})}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sub${cl}${done?" done":""}" data-s="${o.s}" id="s-${o.s}" style="--t:${o.c};--t2:${o.c2};--t2b:${mixG(o.c2,.16)};--t2d:${mixG(o.c2,.20)};--pw:${sn?Math.round(sd/sn*100):0}%"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><span class="st">${o.s}</span><span class="sc">${sd}/${sn}</span><span class="cv" aria-hidden="true"><svg class="cvd" viewBox="0 0 9 11"><path d="M1 3.2l3.5 3.6L8 3.2"/></svg><svg class="cvr" viewBox="0 0 9 11"><path d="M2.8 1.2l3.6 4.3-3.6 4.3"/></svg></span></button><div class="srule"><i style="width:${sn?Math.round(sd/sn*100):0}%"></i></div><div class="rows"${cl?" hidden":""}>${rows}</div></section>`}
+h+=`<section class="sub${cl}${done?" done":""}" data-s="${o.s}" id="s-${o.s}" style="--t:${o.c};--t2:${o.c2};--t2b:${hexA(o.c2,.07)};--t2d:${hexA(o.c2,.20)};--pw:${sn?Math.round(sd/sn*100):0}%"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><span class="st">${o.s}</span><span class="sc">${sd}/${sn}</span><span class="cv" aria-hidden="true"><svg class="cvd" viewBox="0 0 9 11"><path d="M1 3.2l3.5 3.6L8 3.2"/></svg><svg class="cvr" viewBox="0 0 9 11"><path d="M2.8 1.2l3.6 4.3-3.6 4.3"/></svg></span></button><div class="srule"><i style="width:${sn?Math.round(sd/sn*100):0}%"></i></div><div class="rows"${cl?" hidden":""}>${rows}</div></section>`}
 $("list").innerHTML=h||EMPTY;
 if(!shownAll)fillEmpty();
 ixBar()}
@@ -263,27 +246,12 @@ function setOpen(sc,btn,open){const rw=sc.querySelector(".rows");
 btn.setAttribute("aria-expanded",open?"true":"false");
 sc.classList.toggle("cl",!open);
 if(rw)rw.hidden=!open}
-function logDays(){const out=[],n=new Date();for(let i=20;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i);out.push(dk(d))}return out}
-function paintLog(){const days=logDays(),L=M.L||{};
-let h="";
-const ord=s2=>{const i=SEC.findIndex(o=>o.s===s2);return i<0?99:i};
-for(const d of days){const day=L[d]||{},subs=Object.keys(day).filter(s2=>day[s2]>0).sort((a,b)=>ord(a)-ord(b)),n=subs.length;
-let bg="",txt="nothing";
-if(n===1){const s2=subs[0],c=day[s2];bg=hexA(TINT2[s2]||"#c9cdc4",c>=3?1:c===2?.78:.58);txt=s2+" · "+c+(c===1?" lecture":" lectures")}
-else if(n>1){bg="linear-gradient(90deg,"+subs.map((s2,i)=>hexA(TINT2[s2]||"#c9cdc4",.82)+" "+(i/n*100).toFixed(2)+"% "+(((i+1)/n*100)).toFixed(2)+"%").join(",")+")";txt=subs.map(s2=>s2+" "+day[s2]).join(" · ")}
-h+=`<span class="sq"${bg?` style="background:${bg}"`:""} title="${fmtD(d)} · ${txt}" aria-label="${fmtD(d)}: ${txt}"></span>`}
-h=`<span class="lc">${h}</span>`
-$("lg").innerHTML=h;
-$("lhd").textContent=fmtD(days[0])+" — "+fmtD(days[days.length-1]);
-const ks=Object.keys(L).filter(d=>{const s2=L[d];return s2&&Object.keys(s2).some(k=>s2[k]>0)}).sort();
-$("lnote").textContent=ks.length?("Logged from "+fmtD(ks[0])+". Nothing before that was recorded."):"The log starts tonight. Nothing before this was recorded.";
-}
-function render(){buildList();updateStats();paintLog()}
+function render(){buildList();updateStats()}
 $("list").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;
 const row=e.target.closest(".r");
 setTick(k,e.target.checked);
 if(row)row.classList.toggle("done",e.target.checked);
-updateStats();paintLog();sv();
+updateStats();sv();
 if(M.hd){buildList();updateStats()}});
 $("list").addEventListener("click",e=>{const b=e.target.closest("#emB");
 if(b){const a=b.dataset.act;if(a==="q"){$("q").value="";render()}else if(a==="hd"){$("hd").setAttribute("aria-pressed","false");M.hd=0;sv();render()}return}
