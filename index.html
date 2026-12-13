@@ -755,14 +755,12 @@ body{background:#07100b!important}
 .pb i{background:#22c55e!important}
 .sbl i{background:#22c55e!important}
 
-/* simple loader */
-#ldr{position:fixed;inset:0;z-index:200;background:#07100b;display:flex;align-items:center;justify-content:center;gap:10px;animation:ldrhide .5s ease 1.5s forwards}
-#ldr span{width:9px;height:9px;border-radius:50%;animation:ldrb 1s ease-in-out infinite}
-#ldr span:nth-child(1){background:#22c55e}
-#ldr span:nth-child(2){background:#8fd06a;animation-delay:.14s}
-#ldr span:nth-child(3){background:#e8c979;animation-delay:.28s}
+/* loader: glowing pink-purple-blue electric bar */
+#ldr{position:fixed;inset:0;z-index:200;background:#07100b;display:grid;place-items:center;animation:ldrhide .5s ease 1.5s forwards}
+#ldr .lb{position:relative;width:262px;height:64px;overflow:hidden}
+#ldr .lb i{position:absolute;top:28px;height:7px;width:44%;border-radius:99px;background:linear-gradient(90deg,#ec4899 0%,#a855f7 50%,#3b82f6 100%);box-shadow:0 0 10px rgba(168,85,247,1),0 0 24px rgba(236,72,153,.75),0 0 40px rgba(59,130,246,.55)!important;animation:lsweep 1.45s cubic-bezier(.45,0,.3,1) infinite}
 #ldr.go{animation:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
-@keyframes ldrb{0%,100%{transform:scale(.55);opacity:.35}45%{transform:scale(1);opacity:1}}
+@keyframes lsweep{0%{left:-44%}100%{left:100%}}
 @keyframes ldrhide{to{opacity:0;visibility:hidden}}
 /* overall bar: bigger, livelier ramp */
 .hvG-bar{height:14px!important;border-radius:99px!important;background:#191130!important;margin:18px 0 12px!important;overflow:hidden}
@@ -771,8 +769,8 @@ body{background:#07100b!important}
 @keyframes gdrift{from{background-position:0% 50%}to{background-position:100% 50%}}
 @keyframes gsheen{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
 .pb i{background:linear-gradient(90deg,#16a34a,#22c55e 55%,#4ade80)!important}
-@media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after,#ldr span{animation:none!important}}
-</style></head><body><div id="ldr" aria-hidden="true"><span></span><span></span><span></span></div><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
+@media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after,#ldr .lb i{animation:none!important}}
+</style></head><body><div id="ldr" aria-hidden="true"><div class="lb"><i></i></div></div><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><linearGradient id="tkgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fbd77"/><stop offset="1" stop-color="#e8c979"/></linearGradient><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(240,214,150,.40)" fill="none" stroke-width=".9" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(240,214,150,.36)"/><circle cx="13" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(240,214,150,.36)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(240,214,150,.36)"/><circle cx="9" cy="1.8" r="1" fill="rgba(240,214,150,.36)"/><circle cx="15" cy="3.9" r="1" fill="rgba(240,214,150,.36)"/><circle cx="21" cy="2.1" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(240,214,150,.36)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(240,214,150,.36)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
 <div class="w">
