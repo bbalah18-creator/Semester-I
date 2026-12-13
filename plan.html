@@ -32,6 +32,9 @@ h1{font-family:"Cinzel Decorative",Georgia,serif;font-weight:700;font-size:clamp
 .hint{font-size:11px;line-height:1.5;color:var(--dim);margin:12px 0 0;padding:9px 11px;border-radius:12px;
  border:1px solid var(--hair2);background:rgba(255,255,255,.03)}
 .hint b{color:#cfe6d8}
+.kickrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.back{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--mint);
+ text-decoration:none;border:1px solid var(--hair2);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.045)}
 /* parts */
 .part{margin-top:26px}
 .phead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 3px 9px;border-bottom:1px solid var(--hair)}
@@ -129,7 +132,7 @@ body.swap .day:active{background:rgba(232,201,121,.12)}
 </style></head><body>
 <div class="wrap">
 <header>
- <div class="kick">Semester I · Curriculum Plan</div>
+ <div class="kickrow"><div class="kick">Semester I · Curriculum Plan</div><a class="back" href="./">Tracker</a></div>
  <h1>Full Curriculum</h1>
  <p class="sub">Sun 13 Dec 2026 &rarr; Sun 17 Jan 2027 · <b>36 days</b> · times Cairo</p>
  <div class="chips" id="sum"></div>
