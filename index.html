@@ -795,7 +795,7 @@ body{background:#07100b!important}
   var INK = '#1a1416';
   var O_LIT = '#ffc074', O_HI = '#f7a23a', O_MID = '#ee7a01', O_DEEP = '#c25f06', O_SHA = '#b8640b';
   // the rim: a struck bronze edge, deep shadow #975109 into the pin's black #1a1416
-  var R_LIT = '#a35a0c', R_MID = '#6b3a05', R_DEEP = '#2e1a0a', R_END = '#1a1416';
+  var R_LIT = '#8a4e0a', R_MID = '#5c3305', R_DEEP = '#2a1808', R_END = '#171210';
   var D_TOP = '#f8830a', D_BOT = '#d96a02';
   var C = 2 * Math.PI * 9.6;                             // rim circumference (trail arc)
   var ARM = 7.8;                                         // sweep hand length
@@ -805,7 +805,7 @@ body{background:#07100b!important}
   var L = L1 + L2;
   var CHECK = 'M' + P0[0] + ' ' + P0[1] + 'L' + P1[0] + ' ' + P1[1] + 'L' + P2[0] + ' ' + P2[1];
   var LIT_OFF = 0, LIT_ON = 1;            // rim: off when empty, full when ticked
-  var BODY_OFF = 0.36, BODY_ON = 1;
+  var BODY_OFF = 0.62, BODY_ON = 1;
   var UIDN = 0;        // dial: faded dot when empty, solid when ticked
 
   function eioC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -849,10 +849,10 @@ body{background:#07100b!important}
       + '<g class="rim" opacity="' + lit + '">' + markers()
       + '<circle class="ring" cx="12" cy="12" r="9.6" fill="none" stroke="url(#' + uid + 'g)" stroke-width="2.4"/>'
       + '<circle class="key" cx="12" cy="12" r="10.62" fill="none" stroke="#120e0a" stroke-width="0.42"/>'
-      + '<path class="bev" d="M2.9 10.2 A9.3 9.3 0 0 1 10.2 2.9" fill="none" stroke="' + O_HI + '" stroke-width="0.38" stroke-linecap="round" opacity="0.55"/>'
+      + '<path class="bev" d="M2.9 10.2 A9.3 9.3 0 0 1 10.2 2.9" fill="none" stroke="#a3620e" stroke-width="0.34" stroke-linecap="round" opacity="0.34"/>'
       + '<path class="sha" d="M21.2 13.8 A9.3 9.3 0 0 1 13.8 21.2" fill="none" stroke="#0e0a07" stroke-width="0.4" stroke-linecap="round" opacity="0.5"/>'
       + '</g>'
-      + '<circle class="trail" cx="12" cy="12" r="9.6" fill="none" stroke="#d98a2e" stroke-width="0.95" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + trail.toFixed(2) + '"/>'
+      + '<circle class="trail" cx="12" cy="12" r="9.6" fill="none" stroke="#d98a2e" stroke-width="0.95" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + trail.toFixed(2) + '" opacity="0"/>'
       + '<path class="tick" d="' + CHECK + '" fill="none" stroke="' + INK + '" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + L.toFixed(2) + '" stroke-dashoffset="' + (done ? 0 : L.toFixed(2)) + '"' + (done ? '' : ' opacity="0"') + '/>'
       + '<g class="hand" opacity="0" transform="rotate(0 12 12)">'
       + '<path d="M12 ' + (12 - ARM).toFixed(2) + ' L12.8 11.4 L12 13.1 L11.2 11.4 Z" fill="' + INK + '"/>'
@@ -886,6 +886,7 @@ body{background:#07100b!important}
     st.ang = 360 * eioC(k);
     st.trail = eoC(k);
     st.handOp = u < 0.60 ? 1 : 1 - clamp01((u - 0.60) / 0.10);
+    st.trailOp = u < 0.56 ? 1 : 1 - clamp01((u - 0.56) / 0.18);
     st.draw = eioC(clamp01((u - 0.56) / 0.32));
     st.tip = st.draw;
     st.tipOp = u < 0.56 ? 0 : (u < 0.88 ? 1 : 1 - clamp01((u - 0.88) / 0.08));
@@ -894,7 +895,7 @@ body{background:#07100b!important}
 
   function untickState(v) {
     v = clamp01(v);
-    var st = { lit: LIT_ON, ang: 360, trail: 1, draw: 1, tipOp: 0, tip: 1, handOp: 0 };
+    var st = { lit: LIT_ON, ang: 360, trail: 1, draw: 1, tipOp: 0, tip: 1, handOp: 0, trailOp: 0 };
     st.draw = 1 - eioC(clamp01(v / 0.50));
     st.tip = st.draw;
     st.tipOp = v < 0.06 ? 0 : (v < 0.46 ? 1 : 1 - clamp01((v - 0.46) / 0.08));
@@ -905,6 +906,7 @@ body{background:#07100b!important}
     var lo = eoC(clamp01((v - 0.55) / 0.45));
     st.lit = LIT_ON - (LIT_ON - LIT_OFF) * lo;
     st.body = BODY_ON - (BODY_ON - BODY_OFF) * lo;
+    st.trailOp = v < 0.30 ? 0 : (v < 0.85 ? 1 : 1 - clamp01((v - 0.85) / 0.15));
     return st;
   }
 
@@ -922,7 +924,9 @@ body{background:#07100b!important}
     svg.querySelector('.rim').setAttribute('opacity', st.lit.toFixed(3));
     var bd = svg.querySelector('.body');
     if (bd) bd.setAttribute('opacity', (st.body === undefined ? BODY_ON : st.body).toFixed(3));
-    svg.querySelector('.trail').setAttribute('stroke-dashoffset', (C * (1 - st.trail)).toFixed(2));
+    var tr = svg.querySelector('.trail');
+    tr.setAttribute('stroke-dashoffset', (C * (1 - st.trail)).toFixed(2));
+    if (st.trailOp !== undefined) tr.setAttribute('opacity', Math.max(0, st.trailOp).toFixed(2));
     var tk = svg.querySelector('.tick');
     tk.setAttribute('stroke-dashoffset', (L * (1 - st.draw)).toFixed(2));
     tk.setAttribute('opacity', st.draw > 0.002 ? 1 : 0);
