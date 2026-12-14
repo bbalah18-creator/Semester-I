@@ -979,7 +979,7 @@ new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style'
 (function(){
 var el=document.getElementById('mz');if(!el)return;
 var SRC='reveal.jpg';
-var COLS=19,GAP=4,CW=0,ROWS=5,NC=COLS*5,AR=0.5613,BUILT=false,ROW_CAP=9;
+var COLS=19,GAP=4,CW=0,ROWS=5,NC=COLS*5,AR=0.5613,BUILT=false,ROW_CAP=9,CELL_SCALE=0.94;
 function H(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 var MAP=null,KS='';
 function keys(){
@@ -1020,14 +1020,19 @@ function geometry(minCells){
   }
   if(!best)return;
   COLS=best.C;ROWS=best.R;NC=COLS*ROWS;
-  CW=(gw-(COLS-1)*GAP)/COLS;
-  el.style.gridTemplateColumns='repeat('+COLS+',1fr)';
+  /* cells a touch smaller than the full-width fit; the block stays centred in the
+     same space, so the page layout does not move */
+  CW=(gw-(COLS-1)*GAP)/COLS*CELL_SCALE;
+  el.style.gridTemplateColumns='repeat('+COLS+','+CW.toFixed(2)+'px)';
+  el.style.justifyContent='center';
   BUILT=true;
 }
 function paint(){
-  var g=el.getBoundingClientRect(),n=el.children;
+  var n=el.children;
   if(!n.length)return;
-  var W=Math.round(g.width*100)/100,Hh=Math.round(g.height*100)/100;
+  /* map the picture to the cells themselves, not the wider grid box they sit in */
+  var f=n[0].getBoundingClientRect(),l=n[n.length-1].getBoundingClientRect();
+  var W=Math.round((l.right-f.left)*100)/100,Hh=Math.round((l.bottom-f.top)*100)/100;
   var bw=W,bh=W*AR;
   if(bh<Hh){bh=Hh;bw=Hh/AR;}
   var ox=(W-bw)/2,oy=(Hh-bh)/2;
@@ -1035,7 +1040,7 @@ function paint(){
     if(c.className.indexOf('d')<0)continue;
     var r=c.getBoundingClientRect();
     c.style.backgroundSize=(Math.round(bw*100)/100)+'px '+(Math.round(bh*100)/100)+'px';
-    c.style.backgroundPosition=(Math.round((ox+g.left-r.left)*100)/100)+'px '+(Math.round((oy+g.top-r.top)*100)/100)+'px';
+    c.style.backgroundPosition=(Math.round((ox+f.left-r.left)*100)/100)+'px '+(Math.round((oy+f.top-r.top)*100)/100)+'px';
   }
 }
 function draw(){
