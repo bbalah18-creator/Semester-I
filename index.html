@@ -804,8 +804,9 @@ body{background:#07100b!important}
   var L2 = Math.hypot(P2[0] - P1[0], P2[1] - P1[1]);
   var L = L1 + L2;
   var CHECK = 'M' + P0[0] + ' ' + P0[1] + 'L' + P1[0] + ' ' + P1[1] + 'L' + P2[0] + ' ' + P2[1];
-  var LIT_OFF = 0.45, LIT_ON = 1;
-  var UIDN = 0;
+  var LIT_OFF = 0, LIT_ON = 1;            // rim: off when empty, full when ticked
+  var BODY_OFF = 0.36, BODY_ON = 1;
+  var UIDN = 0;        // dial: faded dot when empty, solid when ticked
 
   function eioC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function eoC(x) { return 1 - Math.pow(1 - x, 3); }
@@ -839,9 +840,12 @@ body{background:#07100b!important}
   // the mark itself, drawn at rest in the state asked for (done: 0 or 1)
   function inner(uid, done) {
     var lit = done ? LIT_ON : LIT_OFF;
+    var body = done ? BODY_ON : BODY_OFF;
     var trail = done ? 0 : C;
-    return '<circle class="dial" cx="12" cy="12" r="8.6" fill="url(#' + uid + 'd)"/>'
+    return '<g class="body" opacity="' + body + '">'
+      + '<circle class="dial" cx="12" cy="12" r="8.6" fill="url(#' + uid + 'd)"/>'
       + '<circle class="edge" cx="12" cy="12" r="8.35" fill="none" stroke="' + INK + '" stroke-width="0.6" opacity=".5"/>'
+      + '</g>'
       + '<g class="rim" opacity="' + lit + '">' + markers()
       + '<circle class="ring" cx="12" cy="12" r="9.6" fill="none" stroke="url(#' + uid + 'g)" stroke-width="2.4"/>'
       + '<circle class="key" cx="12" cy="12" r="10.62" fill="none" stroke="#120e0a" stroke-width="0.42"/>'
@@ -875,7 +879,9 @@ body{background:#07100b!important}
   function tickState(u) {
     u = clamp01(u);
     var st = { lit: LIT_OFF, ang: 0, trail: 0, draw: 0, tipOp: 0, tip: 0, handOp: 0 };
-    st.lit = LIT_OFF + (LIT_ON - LIT_OFF) * eoC(clamp01(u / 0.22));
+    var lf = eoC(clamp01(u / 0.22));
+    st.lit = LIT_OFF + (LIT_ON - LIT_OFF) * lf;
+    st.body = BODY_OFF + (BODY_ON - BODY_OFF) * lf;
     var k = clamp01(u / 0.62);
     st.ang = 360 * eioC(k);
     st.trail = eoC(k);
@@ -896,7 +902,9 @@ body{background:#07100b!important}
     st.ang = 360 * (1 - eioC(k2));
     st.trail = 1 - eioC(k2);
     st.handOp = v < 0.30 ? 0 : (v < 0.85 ? 1 : 1 - clamp01((v - 0.85) / 0.15));
-    st.lit = LIT_ON - (LIT_ON - LIT_OFF) * eoC(clamp01((v - 0.55) / 0.45));
+    var lo = eoC(clamp01((v - 0.55) / 0.45));
+    st.lit = LIT_ON - (LIT_ON - LIT_OFF) * lo;
+    st.body = BODY_ON - (BODY_ON - BODY_OFF) * lo;
     return st;
   }
 
@@ -912,6 +920,8 @@ body{background:#07100b!important}
 
   function applyState(svg, st) {
     svg.querySelector('.rim').setAttribute('opacity', st.lit.toFixed(3));
+    var bd = svg.querySelector('.body');
+    if (bd) bd.setAttribute('opacity', (st.body === undefined ? BODY_ON : st.body).toFixed(3));
     svg.querySelector('.trail').setAttribute('stroke-dashoffset', (C * (1 - st.trail)).toFixed(2));
     var tk = svg.querySelector('.tick');
     tk.setAttribute('stroke-dashoffset', (L * (1 - st.draw)).toFixed(2));
