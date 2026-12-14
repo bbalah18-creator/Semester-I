@@ -118,13 +118,9 @@ body.binit .pb i{animation:bfill .8s var(--ease-io) backwards,bglow 3.6s ease-in
 .tk{position:relative;flex:none;width:28px;height:28px;margin-left:auto;align-self:center;display:grid;place-items:center}
 .tk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
 .tk svg{width:28px;height:28px;overflow:visible;transition:transform .2s var(--ease-out)}
-.tk circle{fill:transparent;stroke:color-mix(in srgb,var(--mut) 60%, transparent);stroke-width:1.8;transition:fill .2s var(--ease-out),stroke .2s var(--ease-out)}
-.tk path{fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:17;stroke-dashoffset:17;transition:stroke-dashoffset .2s var(--ease-out) .03s}
-.tk input:checked~svg circle{fill:var(--a);stroke:var(--a)}
-.tk input:checked~svg path{stroke-dashoffset:0}
 .tk input:active~svg{transform:scale(.9)}
 .tk input:focus-visible~svg{outline:2px solid color-mix(in srgb,var(--fg) 45%, transparent);outline-offset:3px;border-radius:50%}
-@media(hover:hover){.r:hover .tk circle{stroke:color-mix(in srgb,var(--a) 65%, var(--mut))}}
+@media(hover:hover){}
 
 /* greeting */
 .gt{font-size:13px;font-weight:700;color:var(--fg);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;cursor:pointer;padding:6px 2px;border-radius:8px}
@@ -253,9 +249,6 @@ h1.mt{--ink:var(--gold);--shd:color-mix(in srgb,var(--bg) 70%,#000);position:rel
 .n{background:rgba(31,189,119,.14);color:color-mix(in srgb,var(--fg) 82%,var(--em))}
 .t{color:var(--fg)}
 .t small{color:var(--mut)}
-.tk circle{stroke:rgba(201,168,80,.55)}
-.tk input:checked~svg circle{fill:#0f7a4d;stroke:var(--gold)}
-.tk input:checked~svg path{stroke:#f7f2df}
 /* footer */
 .ft{border-top-color:var(--hair)}
 .ft button,.em button{color:var(--gold);border-radius:12px}
@@ -276,7 +269,6 @@ h1.mt{--ink:var(--gold);--shd:color-mix(in srgb,var(--bg) 70%,#000);position:rel
  .t{color:#0b1b12}
  .n{background:rgba(13,122,74,.12);color:#0a5330}
  .r.d .n{color:#0d4f2f}
- .tk input:checked~svg circle{fill:#0d7a4a;stroke:#7f6018}
  .sbl i{background:linear-gradient(90deg,#0a6b46,#17a86a 46%,#4fb389 72%,#b08c22 100%)}
 }
 
@@ -713,9 +705,6 @@ body{background:#07100b!important}
 .r .n{background:none!important;color:rgba(240,244,236,.40)!important}
 .r .t{color:#e8eee9!important}
 .r.d .t{color:rgba(240,244,236,.50)!important}
-.tk circle{stroke:rgba(240,244,236,.28)!important;stroke-width:1.6!important}
-.tk input:checked~svg circle{fill:#1fbd77!important;stroke:#1fbd77!important}
-.tk input:checked~svg path{stroke:#06100b!important}
 .q{background:none!important;border:0!important;border-bottom:1px solid rgba(232,201,121,.18)!important;border-radius:0!important;padding:10px 2px!important}
 .sw input{background:none!important;border:1px solid rgba(232,201,121,.30)!important}
 .sw input:checked{background:#1fbd77!important;border-color:#1fbd77!important}
@@ -731,7 +720,6 @@ body{background:#07100b!important}
 .sc .r .n{border-right:0!important;color:#8fa096!important;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;font-weight:700!important}
 .r.d .n{color:rgba(240,244,236,.35)!important}
 .fl{background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
-.tk input:checked~svg path{stroke:#ffffff!important}
 .sw input{width:20px!important;height:20px!important;border-radius:5px!important;background:none!important;border:1px solid rgba(232,201,121,.35)!important}
 .sw input:after{display:none!important}
 .sw input:checked{background:#1fbd77!important;border-color:#1fbd77!important}
@@ -739,10 +727,7 @@ body{background:#07100b!important}
 
 /* done tick: dark-mode disc, flat deep green with a gold check, no gradient */
 .tk svg{width:22px!important;height:22px!important}
-.tk circle{stroke:rgba(232,201,121,.26)!important;stroke-width:1.4!important;fill:rgba(232,201,121,.03)!important}
-.tk input:checked~svg circle{fill:#123024!important;stroke:rgba(232,201,121,.52)!important;stroke-width:1.4!important}
-.tk input:checked~svg path{stroke:#e8c979!important;stroke-width:2.2!important;stroke-dashoffset:0!important}
-@media(hover:hover){.r:hover .tk circle{stroke:rgba(232,201,121,.42)!important}.r:hover .tk input:checked~svg circle{stroke:rgba(232,201,121,.72)!important}}
+@media(hover:hover){}
 
 /* better green on the bars; big overall bar larger, galaxy gradient */
 :root{--grn:#22c55e}
@@ -777,7 +762,11 @@ body{background:#07100b!important}
 /* ---- subject names in the chosen gold: degree 3, #d4ac5a ---- */
 .sh b{color:#d4ac5a!important}
 .sh b .fl{color:#d4ac5a!important;text-shadow:2px 2px 0 var(--shd),0 0 16px rgba(212,172,90,.42)!important}
-</style></head><body><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
+</style><style id="cmk-css">
+.tk .cmk{width:22px;height:22px;overflow:visible;display:block}
+.tk .cmk .ring,.tk .cmk .dial,.tk .cmk .edge,.tk .cmk .trail,.tk .cmk .tick,.tk .cmk .bev,.tk .cmk .sha,.tk .cmk .hand,.tk .cmk .tip{transition:none!important}
+</style>
+</head><body><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs><linearGradient id="tkgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1fbd77"/><stop offset="1" stop-color="#e8c979"/></linearGradient><pattern id="pm-Anatomy" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.25c1.6 0 2.2-3.6 4-3.6s2.2 3.6 3.6 3.6 1.6-2.1 3-2.1 1.8 2.1 3.2 2.1" stroke="rgba(240,214,150,.40)" fill="none" stroke-width=".9" stroke-linecap="round"/></pattern><pattern id="pm-Embryology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.5" fill="rgba(240,214,150,.36)"/><circle cx="13" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="3" r="1" fill="rgba(240,214,150,.36)"/><circle cx="24.5" cy="3" r="1.4" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Physiology" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 5.1h7l1.8-4.35 2 5.1 1.6-.75h13.6" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></pattern><pattern id="pm-Histology" patternUnits="userSpaceOnUse" width="26" height="6"><circle cx="4" cy="3" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="12" cy="2.1" r=".8" fill="rgba(240,214,150,.36)"/><circle cx="18.5" cy="3.75" r="1.1" fill="none" stroke="rgba(240,214,150,.36)" stroke-width="1"/><circle cx="24.5" cy="2.4" r=".8" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Biochemistry" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M3 3.6 9 1.8 15 3.9 21 2.1" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><circle cx="3" cy="3.6" r="1" fill="rgba(240,214,150,.36)"/><circle cx="9" cy="1.8" r="1" fill="rgba(240,214,150,.36)"/><circle cx="15" cy="3.9" r="1" fill="rgba(240,214,150,.36)"/><circle cx="21" cy="2.1" r="1" fill="rgba(240,214,150,.36)"/><circle cx="18" cy="5.1" r=".6" fill="rgba(240,214,150,.36)"/></pattern><pattern id="pm-Genetics" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M0 1.65c4.3-1.8 8.7 3.3 13 1.5s8.7-3.3 13-1.5M0 4.35c4.3 1.8 8.7-3.3 13-1.5s8.7 3.3 13 1.5" stroke="rgba(240,214,150,.36)" fill="none" stroke-width="1"/><path d="M3.2 2.1v1.8M9.8 3.6v1.8M16.4 2.1v1.8M23 3.6v1.8" stroke="rgba(240,214,150,.36)" stroke-width=".9"/></pattern><pattern id="pm-PCM" patternUnits="userSpaceOnUse" width="26" height="6"><path d="M2 3.3v-.6M5 1.8v3.9M8 3v1.5M11 1.2v5.1M14 2.4v2.7M17 1.35v4.8M20 2.7v2.1M23 1.65v4.2M26 3.3v-.6" stroke="rgba(240,214,150,.36)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs></svg>
 <div class="sbar" id="sbar" aria-hidden="true"><div class="sbi"><span class="sbt">Study Tracker</span><span class="sbn"><b id="snum">0</b><span>/ <span id="sden">95</span></span></span><span class="sbp" id="spct">0%</span></div><div class="sbl"><i id="sline"></i></div></div>
 <div class="w">
@@ -795,6 +784,163 @@ body{background:#07100b!important}
 </div>
 </div>
 <div class="ctl"><input type="search" id="q" class="q" placeholder="Search lectures" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search lectures"><label class="sw"><input type="checkbox" id="hd"><span>Hide done</span></label></div>
+<div id="cmsprite"></div>
+<script>
+// Miss-Minutes-derived clock checkbox, no face, no smile, no eyes.
+// Palette sampled from the pin itself (clock-src.jpg): face #f27f02 / #ee7a01,
+// markers and rim ink #1a1416, rim highlight #f1c059, shadow orange #975109.
+// 24x24 grid. CM.applyState(svg, st) paints one state; CM.tickState/untickState
+// give the same timeline the preview used, so the page animates identically.
+(function () {
+  var INK = '#1a1416';
+  var O_LIT = '#ffc074', O_HI = '#f7a23a', O_MID = '#ee7a01', O_DEEP = '#c25f06', O_SHA = '#b8640b';
+  var D_TOP = '#f8830a', D_BOT = '#d96a02';
+  var C = 2 * Math.PI * 9.6;                             // rim circumference (trail arc)
+  var ARM = 7.8;                                         // sweep hand length
+  var P0 = [7.8, 12.6], P1 = [10.4, 15.2], P2 = [17.0, 7.4];   // check: start -> vertex -> end
+  var L1 = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]);
+  var L2 = Math.hypot(P2[0] - P1[0], P2[1] - P1[1]);
+  var L = L1 + L2;
+  var CHECK = 'M' + P0[0] + ' ' + P0[1] + 'L' + P1[0] + ' ' + P1[1] + 'L' + P2[0] + ' ' + P2[1];
+  var LIT_OFF = 0.45, LIT_ON = 1;
+
+  function eioC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function eoC(x) { return 1 - Math.pow(1 - x, 3); }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+  function defs(uid) {
+    return '<defs>'
+      + '<linearGradient id="' + uid + 'g" gradientUnits="userSpaceOnUse" x1="2.4" y1="1.2" x2="16.6" y2="22.8">'
+      + '<stop offset="0" stop-color="' + O_LIT + '"/><stop offset=".30" stop-color="' + O_HI + '"/>'
+      + '<stop offset=".62" stop-color="' + O_MID + '"/><stop offset=".86" stop-color="' + O_DEEP + '"/>'
+      + '<stop offset="1" stop-color="' + O_SHA + '"/></linearGradient>'
+      + '<linearGradient id="' + uid + 'd" gradientUnits="userSpaceOnUse" x1="6" y1="3.2" x2="18.4" y2="21.6">'
+      + '<stop offset="0" stop-color="' + D_TOP + '"/><stop offset="1" stop-color="' + D_BOT + '"/></linearGradient>'
+      + '</defs>';
+  }
+
+  function markers() {
+    var s = '';
+    for (var i = 0; i < 12; i++) {
+      var q = i % 3 === 0;
+      var a = i * 30 * Math.PI / 180;
+      var r1 = q ? 6.35 : 6.95, r2 = q ? 8.15 : 8.0, w = q ? 0.95 : 0.55;
+      var x1 = 12 + r1 * Math.sin(a), y1 = 12 - r1 * Math.cos(a);
+      var x2 = 12 + r2 * Math.sin(a), y2 = 12 - r2 * Math.cos(a);
+      s += '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2)
+        + '" y2="' + y2.toFixed(2) + '" stroke="' + INK + '" stroke-width="' + w
+        + '" stroke-linecap="round" opacity=".88"/>';
+    }
+    return s;
+  }
+
+  // the mark itself, drawn at rest in the state asked for (done: 0 or 1)
+  function inner(uid, done) {
+    var lit = done ? LIT_ON : LIT_OFF;
+    var trail = done ? 0 : C;
+    return '<circle class="dial" cx="12" cy="12" r="8.6" fill="url(#' + uid + 'd)"/>'
+      + '<circle class="edge" cx="12" cy="12" r="8.35" fill="none" stroke="' + INK + '" stroke-width="0.6" opacity=".5"/>'
+      + '<g class="rim" opacity="' + lit + '">' + markers()
+      + '<circle class="ring" cx="12" cy="12" r="9.6" fill="none" stroke="url(#' + uid + 'g)" stroke-width="2.4"/>'
+      + '<path class="bev" d="M2.55 10.33 A9.6 9.6 0 0 1 10.33 2.55" fill="none" stroke="' + O_LIT + '" stroke-width="0.5" stroke-linecap="round" opacity="0.85"/>'
+      + '<path class="sha" d="M21.45 13.67 A9.6 9.6 0 0 1 13.67 21.45" fill="none" stroke="#7d3f04" stroke-width="0.55" stroke-linecap="round" opacity="0.7"/>'
+      + '</g>'
+      + '<circle class="trail" cx="12" cy="12" r="9.6" fill="none" stroke="#ffe3b4" stroke-width="1.05" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + trail.toFixed(2) + '"/>'
+      + '<path class="tick" d="' + CHECK + '" fill="none" stroke="' + INK + '" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + L.toFixed(2) + '" stroke-dashoffset="' + (done ? 0 : L.toFixed(2)) + '"' + (done ? '' : ' opacity="0"') + '/>'
+      + '<g class="hand" opacity="0" transform="rotate(0 12 12)">'
+      + '<path d="M12 ' + (12 - ARM).toFixed(2) + ' L12.8 11.4 L12 13.1 L11.2 11.4 Z" fill="' + INK + '"/>'
+      + '<path d="M11.55 13.0 L12.45 13.0 L12.15 15.3 Z" fill="' + INK + '" opacity=".85"/>'
+      + '<circle cx="12" cy="12" r="0.95" fill="' + INK + '"/>'
+      + '</g>'
+      + '<circle class="tip" cx="' + P0[0] + '" cy="' + P0[1] + '" r="0.9" fill="' + INK + '" opacity="0"/>';
+  }
+
+  function skeleton(uid, size) {
+    return '<svg class="cm" viewBox="0 0 24 24" width="' + size + '" height="' + size
+      + '" xmlns="http://www.w3.org/2000/svg">' + defs(uid) + inner(uid, 0) + '</svg>';
+  }
+
+  function sprite(uid) {
+    return '<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">'
+      + defs(uid) + '</svg>';
+  }
+
+  // ---- timeline: one tick is 900ms, one untick 720ms, same as the preview ----
+  function tickState(u) {
+    u = clamp01(u);
+    var st = { lit: LIT_OFF, ang: 0, trail: 0, draw: 0, tipOp: 0, tip: 0, handOp: 0 };
+    st.lit = LIT_OFF + (LIT_ON - LIT_OFF) * eoC(clamp01(u / 0.22));
+    var k = clamp01(u / 0.62);
+    st.ang = 360 * eioC(k);
+    st.trail = eoC(k);
+    st.handOp = u < 0.60 ? 1 : 1 - clamp01((u - 0.60) / 0.10);
+    st.draw = eioC(clamp01((u - 0.56) / 0.32));
+    st.tip = st.draw;
+    st.tipOp = u < 0.56 ? 0 : (u < 0.88 ? 1 : 1 - clamp01((u - 0.88) / 0.08));
+    return st;
+  }
+
+  function untickState(v) {
+    v = clamp01(v);
+    var st = { lit: LIT_ON, ang: 360, trail: 1, draw: 1, tipOp: 0, tip: 1, handOp: 0 };
+    st.draw = 1 - eioC(clamp01(v / 0.50));
+    st.tip = st.draw;
+    st.tipOp = v < 0.06 ? 0 : (v < 0.46 ? 1 : 1 - clamp01((v - 0.46) / 0.08));
+    var k2 = clamp01((v - 0.30) / 0.55);
+    st.ang = 360 * (1 - eioC(k2));
+    st.trail = 1 - eioC(k2);
+    st.handOp = v < 0.30 ? 0 : (v < 0.85 ? 1 : 1 - clamp01((v - 0.85) / 0.15));
+    st.lit = LIT_ON - (LIT_ON - LIT_OFF) * eoC(clamp01((v - 0.55) / 0.45));
+    return st;
+  }
+
+  function ptAt(s) {
+    s = clamp01(s) * L;
+    if (s <= L1) {
+      var a = s / L1;
+      return [P0[0] + (P1[0] - P0[0]) * a, P0[1] + (P1[1] - P0[1]) * a];
+    }
+    var b = (s - L1) / L2;
+    return [P1[0] + (P2[0] - P1[0]) * b, P1[1] + (P2[1] - P1[1]) * b];
+  }
+
+  function applyState(svg, st) {
+    svg.querySelector('.rim').setAttribute('opacity', st.lit.toFixed(3));
+    svg.querySelector('.trail').setAttribute('stroke-dashoffset', (C * (1 - st.trail)).toFixed(2));
+    var tk = svg.querySelector('.tick');
+    tk.setAttribute('stroke-dashoffset', (L * (1 - st.draw)).toFixed(2));
+    tk.setAttribute('opacity', st.draw > 0.002 ? 1 : 0);
+    var h = svg.querySelector('.hand');
+    h.setAttribute('transform', 'rotate(' + st.ang.toFixed(2) + ' 12 12)');
+    h.setAttribute('opacity', Math.max(0, st.handOp).toFixed(2));
+    var tip = svg.querySelector('.tip');
+    var p = ptAt(st.tip);
+    tip.setAttribute('cx', p[0].toFixed(2));
+    tip.setAttribute('cy', p[1].toFixed(2));
+    tip.setAttribute('opacity', Math.max(0, st.tipOp).toFixed(2));
+  }
+
+  // ---- demo loop: rest empty -> tick -> rest ticked -> untick -> rest ----
+  var T0 = 180, TD = 900, U0 = 1900, UD = 720, LOOP = 3300;
+
+  function state(ms) {
+    var t = ((ms % LOOP) + LOOP) % LOOP;
+    if (t >= T0 && t < T0 + TD) return tickState((t - T0) / TD);
+    if (t >= T0 + TD && t < U0) return tickState(1);
+    if (t >= U0 && t < U0 + UD) return untickState((t - U0) / UD);
+    return untickState(1);
+  }
+
+  window.CM = {
+    skeleton: skeleton, sprite: sprite, inner: inner,
+    apply: function (svg, ms) { applyState(svg, state(ms)); },
+    applyState: applyState, tickState: tickState, untickState: untickState,
+    LOOP: LOOP, TICKED: T0 + TD + 200, TICK_MS: TD, UNTICK_MS: UD, C: C, L: L
+  };
+})();
+
+(function(){var h=document.getElementById("cmsprite");if(h)h.outerHTML=CM.sprite("cm");})();
+</script>
 <div id="list"></div>
 <div class="ft"><span id="ft"></span><span id="st" class="st"></span><a class="ftl" href="plan.html">Plan</a><button id="ex2" type="button">Export</button><button id="im2" type="button">Import</button><input id="impF" type="file" accept="application/json,.json" hidden><button id="sc2" type="button">Sync code</button></div>
 </div>
@@ -873,7 +1019,7 @@ const[sd,sn]=cnt(t,o.s),ck=t+"|"+o.s,done=sn>0&&sd===sn;let rows="",shown=0;
 for(const[g,l]of gs(t,o)){let r="";
 l.forEach((x,i)=>{const[a,b]=x.split("|"),k=key(o.s,g,i),dn=!!S[k];
 if(q&&!x.toLowerCase().includes(q))return;if(M.hd&&dn)return;shown++;shownAll++;
-r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">${a}${b?`<small>Case on ${b}</small>`:""}</span><span class="tk"><input type="checkbox" data-k="${k}"${dn?" checked":""}><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12"/><path d="M8.4 14.3l3.7 3.7 7.5-7.6"/></svg></span></label>`});
+r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">${a}${b?`<small>Case on ${b}</small>`:""}</span><span class="tk"><input type="checkbox" data-k="${k}"${dn?" checked":""}><svg class="cmk" viewBox="0 0 24 24" aria-hidden="true">${CM.inner("cm",dn?1:0)}</svg></span></label>`});
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
@@ -1096,6 +1242,30 @@ fetch(SRC,{cache:'no-store'}).then(function(r){
   use(SRC);
 });
 setTimeout(function(){if(!BUILT)start();},2500);
+})();
+</script>
+<script>
+(function(){
+  var list=document.getElementById('list'); if(!list||!window.CM)return;
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function anim(svg,on){
+    if(svg.__cm){cancelAnimationFrame(svg.__cm);svg.__cm=0}
+    if(calm){CM.applyState(svg,on?CM.tickState(1):CM.untickState(1));return}
+    var dur=on?CM.TICK_MS:CM.UNTICK_MS,t0=performance.now();
+    function step(now){
+      var t=now-t0;
+      if(t>=dur){CM.applyState(svg,on?CM.tickState(1):CM.untickState(1));svg.__cm=0;return}
+      CM.applyState(svg,on?CM.tickState(t/dur):CM.untickState(t/dur));
+      svg.__cm=requestAnimationFrame(step);
+    }
+    svg.__cm=requestAnimationFrame(step);
+  }
+  list.addEventListener('change',function(e){
+    var inp=e.target;
+    if(!inp||!inp.dataset||!inp.dataset.k)return;
+    var svg=inp.parentElement&&inp.parentElement.querySelector('svg.cmk');
+    if(svg)anim(svg,inp.checked);
+  });
 })();
 </script>
 </body></html>
