@@ -823,8 +823,7 @@ body{background:#07100b!important}
 .sc.done .sh b .fl{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
 .sc.done .sh .cn{color:#f2d79a!important}
 .sc.done .chev{border-color:rgba(232,201,121,.85)!important;opacity:1!important}
-.sc.done .pb i{background:linear-gradient(90deg,#6f5318 0%,#a67f2c 24%,#dcbb6c 54%,#f6e3a8 82%,#fffaea 100%)!important;box-shadow:0 0 10px rgba(232,201,121,.5),0 0 24px rgba(232,201,121,.22),inset -2px 0 0 rgba(255,250,225,.98)!important;animation:bfill .8s var(--ease-io) backwards,subBarGlow 12s ease-in-out infinite!important}
-@keyframes subBarGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(232,201,121,.30))}50%{filter:drop-shadow(0 0 8px rgba(242,211,138,.72))}}
+.sc.done .pb i{background:linear-gradient(90deg,#6f5318 0%,#a67f2c 24%,#dcbb6c 54%,#f6e3a8 82%,#fffaea 100%)!important;box-shadow:none!important;animation:bfill .8s var(--ease-io) backwards!important}
 .sc.done .pb i::before{content:"";position:absolute;top:0;left:0;height:100%;width:38%;border-radius:999px;pointer-events:none;background:linear-gradient(100deg,transparent 0 40%,rgba(255,251,235,.95) 50%,transparent 60%);transform:translateX(-120%);animation:subBarX 12s cubic-bezier(.45,0,.35,1) infinite}
 @keyframes subBarX{0%,10%{transform:translateX(-120%)}56%{transform:translateX(320%)}100%{transform:translateX(320%)}}
 @media (prefers-reduced-motion:reduce){.sc.done .sh b{animation:none!important;background-position:-70% 0,0 0!important}.sc.done .pb i::before{animation:none!important;transform:translateX(-120%)!important}.sc.done .pb i{animation:none!important;filter:none!important}}
