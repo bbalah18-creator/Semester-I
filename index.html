@@ -737,17 +737,12 @@ body{background:#07100b!important}
 .sw input:checked{background:#1fbd77!important;border-color:#1fbd77!important}
 .sw span{color:#8fa096!important}
 
-/* done tick: smaller, gold rim on green */
+/* done tick: dark-mode disc, flat deep green with a gold check, no gradient */
 .tk svg{width:22px!important;height:22px!important}
-.tk circle{stroke:rgba(240,244,236,.26)!important;stroke-width:1.5!important}
-.tk input:checked~svg circle{fill:#1fbd77!important;stroke:#e8c979!important;stroke-width:1.8!important}
-.tk input:checked~svg path{stroke:#ffffff!important;stroke-width:2.8!important}
-@media(hover:hover){.r:hover .tk input:checked~svg circle{stroke:#e8c979!important}}
-
-/* done tick: green-to-gold gradient fill, no rim */
-.tk input:checked~svg circle{fill:url(#tkgrad)!important;stroke:none!important;stroke-width:0!important}
-.tk input:checked~svg path{stroke:#06100b!important;stroke-width:2.8!important}
-@media(hover:hover){.r:hover .tk input:checked~svg circle{stroke:none!important}}
+.tk circle{stroke:rgba(232,201,121,.26)!important;stroke-width:1.4!important;fill:rgba(232,201,121,.03)!important}
+.tk input:checked~svg circle{fill:#123024!important;stroke:rgba(232,201,121,.52)!important;stroke-width:1.4!important}
+.tk input:checked~svg path{stroke:#e8c979!important;stroke-width:2.2!important;stroke-dashoffset:0!important}
+@media(hover:hover){.r:hover .tk circle{stroke:rgba(232,201,121,.42)!important}.r:hover .tk input:checked~svg circle{stroke:rgba(232,201,121,.72)!important}}
 
 /* better green on the bars; big overall bar larger, galaxy gradient */
 :root{--grn:#22c55e}
@@ -976,9 +971,11 @@ for(var i=0;i<arcs.length;i++)arcs[i].style.strokeDashoffset=(C*(1-p)).toFixed(2
 new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style']});sync();})();
 </script><script>
 /* The reveal picture is one file: reveal.jpg at the repo root.
-   Swap that file, push, and the block follows it - the grid's row count is measured
-   from the picture's own aspect ratio at load, cells stay square, 19 columns are fixed.
-   Nothing else in this page needs to change for a new picture, whatever its ratio. */
+   Swap that file, push, and the block follows it - both the column count and the row
+   count are measured from the picture's own aspect ratio at load, cells stay square and
+   the whole frame shows with no crop.
+   Ticked lectures light cells in reading order from the top left, so every dark cell
+   gathers as one contiguous run at the end of the grid. */
 (function(){
 var el=document.getElementById('mz');if(!el)return;
 var SRC='reveal.jpg';
@@ -993,12 +990,10 @@ function keys(){
   return ks;
 }
 function buildMap(ks){
-  var slots=[];for(var i=0;i<NC;i++)slots.push(i);
-  slots.sort(function(a,b){var ha=H("s"+a),hb=H("s"+b);return ha-hb||a-b;});
-  var ord=[];for(var i=0;i<ks.length;i++)ord.push(i);
-  ord.sort(function(a,b){var ha=H(ks[a]),hb=H(ks[b]);return ha-hb||a-b;});
+  /* reading order, no scatter: the lit cells start at the top left and run in
+     sequence, so every dark cell collects in one run at the end */
   var m={},n=Math.min(ks.length,NC);
-  for(var r=0;r<n;r++)m[slots[r]]=ks[ord[r]];
+  for(var i=0;i<n;i++)m[i]=ks[i];
   return m;
 }
 function geometry(minCells){
@@ -1044,13 +1039,14 @@ function paint(){
   }
 }
 function draw(){
-  var ks=keys();
-  if(!BUILT)geometry(ks.length);
+  var all=keys();
+  if(!BUILT)geometry(all.length);
   if(!BUILT)return;
-  var sig=ks.join("|");
-  if(!MAP||sig!==KS){MAP=buildMap(ks);KS=sig;}
-  if(ks.length>NC)console.warn('reveal grid: '+(ks.length-NC)+' keys have no cell at this picture ratio');
-  if(NC>ks.length)console.warn('reveal grid: '+(NC-ks.length)+' cells left unlit for '+ks.length+' keys');
+  var lit=[];for(var q=0;q<all.length;q++){if(S[all[q]])lit.push(all[q]);}
+  var sig=lit.join("|")+"#"+NC;
+  if(!MAP||sig!==KS){MAP=buildMap(lit);KS=sig;}
+  if(all.length>NC)console.warn('reveal grid: '+(all.length-NC)+' keys have no cell at this picture ratio');
+  if(NC>all.length)console.warn('reveal grid: '+(NC-all.length)+' cells stay dark for '+all.length+' keys');
   var arr=[];
   for(var i=0;i<NC;i++){var kk=MAP[i];arr.push(kk&&S[kk]?'<i class="d"></i>':'<i></i>');}
   var h=arr.join('');
