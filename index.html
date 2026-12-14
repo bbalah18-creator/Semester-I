@@ -979,7 +979,7 @@ new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style'
 (function(){
 var el=document.getElementById('mz');if(!el)return;
 var SRC='reveal.jpg';
-var COLS=19,GAP=4,CW=0,ROWS=5,NC=COLS*5,AR=0.5613,BUILT=false,ROW_CAP=9,CELL_SCALE=0.755;
+var COLS=0,GAP=4,CW=0,ROWS=0,NC=0,AR=0.5613,BUILT=false,ROW_CAP=9;
 function H(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 var MAP=null,KS='';
 function keys(){
@@ -1001,30 +1001,26 @@ function geometry(minCells){
   GAP=parseFloat(cs.columnGap)||4;
   var gw=el.clientWidth;
   if(!gw)return;
-  /* square cells, gap fixed: for a row count R the column count that makes the block
-     match the picture's own ratio is C = (gw+gap)/((gw*AR-(R-1)*gap)/R+gap). Try each
-     row count up to the cap, keep the one whose shape matches the picture closest
-     without dropping any lecture key. */
-  var best=null;
-  for(var R=4;R<=ROW_CAP;R++){
-    var C=Math.round((gw+GAP)/((gw*AR-(R-1)*GAP)/R+GAP));
-    if(C<3)continue;
-    var cell=(gw-(C-1)*GAP)/C;
-    if(cell<6)continue;
-    var Hh=R*cell+(R-1)*GAP;
-    var err=Math.abs(Hh-gw*AR)/(gw*AR);
-    var cells=C*R;
-    if(cells<minCells)continue;
-    var score=err+0.002*(cells-minCells);
-    if(!best||score<best.score)best={C:C,R:R,score:score};
+  /* square cells, gap fixed, block fills the full width: pick the column/row pair whose
+     shape matches the picture's own ratio, judged on a nominal cell so the choice stays
+     the same at every screen width. The pair is chosen once and then kept; only the cell
+     size follows the width. */
+  if(!COLS||!ROWS){
+    var s=20,best=null;
+    for(var R=4;R<=ROW_CAP;R++){
+      var C=Math.round(((R*s+(R-1)*GAP)/AR+GAP)/(s+GAP));
+      if(C<3)continue;
+      if(C*R<minCells)continue;
+      var rr=(C*s+(C-1)*GAP)/(R*s+(R-1)*GAP);
+      var err=Math.abs(rr-1/AR)/(1/AR);
+      if(!best||err<best.err)best={C:C,R:R,err:err};
+    }
+    if(!best)return;
+    COLS=best.C;ROWS=best.R;
   }
-  if(!best)return;
-  COLS=best.C;ROWS=best.R;NC=COLS*ROWS;
-  /* cells a touch smaller than the full-width fit; the block stays centred in the
-     same space, so the page layout does not move */
-  CW=(gw-(COLS-1)*GAP)/COLS*CELL_SCALE;
+  NC=COLS*ROWS;
+  CW=(gw-(COLS-1)*GAP)/COLS;
   el.style.gridTemplateColumns='repeat('+COLS+','+CW.toFixed(2)+'px)';
-  el.style.justifyContent='center';
   BUILT=true;
 }
 function paint(){
