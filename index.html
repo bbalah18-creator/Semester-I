@@ -763,7 +763,8 @@ body{background:#07100b!important}
 .sh b{color:#d4ac5a!important}
 .sh b .fl{color:#d4ac5a!important;text-shadow:2px 2px 0 var(--shd),0 0 16px rgba(212,172,90,.42)!important}
 </style><style id="cmk-css">
-.tk .cmk{width:22px;height:22px;overflow:visible;display:block}
+.tk .cmk{width:22px;height:22px;overflow:visible;display:block;transform:translateZ(0);-webkit-transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate}
+.tk input{-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0}
 .tk .cmk .ring,.tk .cmk .dial,.tk .cmk .edge,.tk .cmk .trail,.tk .cmk .tick,.tk .cmk .bev,.tk .cmk .sha,.tk .cmk .hand,.tk .cmk .tip{transition:none!important}
 </style>
 </head><body><div id="bg" aria-hidden="true"><div class="base"></div><div class="photo"></div><div class="wash"></div><div class="vig"></div></div>
@@ -784,7 +785,6 @@ body{background:#07100b!important}
 </div>
 </div>
 <div class="ctl"><input type="search" id="q" class="q" placeholder="Search lectures" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search lectures"><label class="sw"><input type="checkbox" id="hd"><span>Hide done</span></label></div>
-<div id="cmsprite"></div>
 <script>
 // Miss-Minutes-derived clock checkbox, no face, no smile, no eyes.
 // Palette sampled from the pin itself (clock-src.jpg): face #f27f02 / #ee7a01,
@@ -794,6 +794,8 @@ body{background:#07100b!important}
 (function () {
   var INK = '#1a1416';
   var O_LIT = '#ffc074', O_HI = '#f7a23a', O_MID = '#ee7a01', O_DEEP = '#c25f06', O_SHA = '#b8640b';
+  // the rim: a struck bronze edge, deep shadow #975109 into the pin's black #1a1416
+  var R_LIT = '#a35a0c', R_MID = '#6b3a05', R_DEEP = '#2e1a0a', R_END = '#1a1416';
   var D_TOP = '#f8830a', D_BOT = '#d96a02';
   var C = 2 * Math.PI * 9.6;                             // rim circumference (trail arc)
   var ARM = 7.8;                                         // sweep hand length
@@ -803,6 +805,7 @@ body{background:#07100b!important}
   var L = L1 + L2;
   var CHECK = 'M' + P0[0] + ' ' + P0[1] + 'L' + P1[0] + ' ' + P1[1] + 'L' + P2[0] + ' ' + P2[1];
   var LIT_OFF = 0.45, LIT_ON = 1;
+  var UIDN = 0;
 
   function eioC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function eoC(x) { return 1 - Math.pow(1 - x, 3); }
@@ -811,9 +814,8 @@ body{background:#07100b!important}
   function defs(uid) {
     return '<defs>'
       + '<linearGradient id="' + uid + 'g" gradientUnits="userSpaceOnUse" x1="2.4" y1="1.2" x2="16.6" y2="22.8">'
-      + '<stop offset="0" stop-color="' + O_LIT + '"/><stop offset=".30" stop-color="' + O_HI + '"/>'
-      + '<stop offset=".62" stop-color="' + O_MID + '"/><stop offset=".86" stop-color="' + O_DEEP + '"/>'
-      + '<stop offset="1" stop-color="' + O_SHA + '"/></linearGradient>'
+      + '<stop offset="0" stop-color="' + R_LIT + '"/><stop offset=".34" stop-color="' + R_MID + '"/>'
+      + '<stop offset=".70" stop-color="' + R_DEEP + '"/><stop offset="1" stop-color="' + R_END + '"/></linearGradient>'
       + '<linearGradient id="' + uid + 'd" gradientUnits="userSpaceOnUse" x1="6" y1="3.2" x2="18.4" y2="21.6">'
       + '<stop offset="0" stop-color="' + D_TOP + '"/><stop offset="1" stop-color="' + D_BOT + '"/></linearGradient>'
       + '</defs>';
@@ -842,10 +844,11 @@ body{background:#07100b!important}
       + '<circle class="edge" cx="12" cy="12" r="8.35" fill="none" stroke="' + INK + '" stroke-width="0.6" opacity=".5"/>'
       + '<g class="rim" opacity="' + lit + '">' + markers()
       + '<circle class="ring" cx="12" cy="12" r="9.6" fill="none" stroke="url(#' + uid + 'g)" stroke-width="2.4"/>'
-      + '<path class="bev" d="M2.55 10.33 A9.6 9.6 0 0 1 10.33 2.55" fill="none" stroke="' + O_LIT + '" stroke-width="0.5" stroke-linecap="round" opacity="0.85"/>'
-      + '<path class="sha" d="M21.45 13.67 A9.6 9.6 0 0 1 13.67 21.45" fill="none" stroke="#7d3f04" stroke-width="0.55" stroke-linecap="round" opacity="0.7"/>'
+      + '<circle class="key" cx="12" cy="12" r="10.62" fill="none" stroke="#120e0a" stroke-width="0.42"/>'
+      + '<path class="bev" d="M2.9 10.2 A9.3 9.3 0 0 1 10.2 2.9" fill="none" stroke="' + O_HI + '" stroke-width="0.38" stroke-linecap="round" opacity="0.55"/>'
+      + '<path class="sha" d="M21.2 13.8 A9.3 9.3 0 0 1 13.8 21.2" fill="none" stroke="#0e0a07" stroke-width="0.4" stroke-linecap="round" opacity="0.5"/>'
       + '</g>'
-      + '<circle class="trail" cx="12" cy="12" r="9.6" fill="none" stroke="#ffe3b4" stroke-width="1.05" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + trail.toFixed(2) + '"/>'
+      + '<circle class="trail" cx="12" cy="12" r="9.6" fill="none" stroke="#d98a2e" stroke-width="0.95" stroke-linecap="round" transform="rotate(-90 12 12)" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + trail.toFixed(2) + '"/>'
       + '<path class="tick" d="' + CHECK + '" fill="none" stroke="' + INK + '" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="' + L.toFixed(2) + '" stroke-dashoffset="' + (done ? 0 : L.toFixed(2)) + '"' + (done ? '' : ' opacity="0"') + '/>'
       + '<g class="hand" opacity="0" transform="rotate(0 12 12)">'
       + '<path d="M12 ' + (12 - ARM).toFixed(2) + ' L12.8 11.4 L12 13.1 L11.2 11.4 Z" fill="' + INK + '"/>'
@@ -854,6 +857,9 @@ body{background:#07100b!important}
       + '</g>'
       + '<circle class="tip" cx="' + P0[0] + '" cy="' + P0[1] + '" r="0.9" fill="' + INK + '" opacity="0"/>';
   }
+
+  // self-contained mark: its own defs, its own unique paint-server ids
+  function fresh(done) { UIDN++; var u = 'c' + UIDN; return defs(u) + inner(u, done); }
 
   function skeleton(uid, size) {
     return '<svg class="cm" viewBox="0 0 24 24" width="' + size + '" height="' + size
@@ -932,14 +938,13 @@ body{background:#07100b!important}
   }
 
   window.CM = {
-    skeleton: skeleton, sprite: sprite, inner: inner,
+    skeleton: skeleton, sprite: sprite, inner: inner, fresh: fresh,
     apply: function (svg, ms) { applyState(svg, state(ms)); },
     applyState: applyState, tickState: tickState, untickState: untickState,
     LOOP: LOOP, TICKED: T0 + TD + 200, TICK_MS: TD, UNTICK_MS: UD, C: C, L: L
   };
 })();
 
-(function(){var h=document.getElementById("cmsprite");if(h)h.outerHTML=CM.sprite("cm");})();
 </script>
 <div id="list"></div>
 <div class="ft"><span id="ft"></span><span id="st" class="st"></span><a class="ftl" href="plan.html">Plan</a><button id="ex2" type="button">Export</button><button id="im2" type="button">Import</button><input id="impF" type="file" accept="application/json,.json" hidden><button id="sc2" type="button">Sync code</button></div>
@@ -1019,7 +1024,7 @@ const[sd,sn]=cnt(t,o.s),ck=t+"|"+o.s,done=sn>0&&sd===sn;let rows="",shown=0;
 for(const[g,l]of gs(t,o)){let r="";
 l.forEach((x,i)=>{const[a,b]=x.split("|"),k=key(o.s,g,i),dn=!!S[k];
 if(q&&!x.toLowerCase().includes(q))return;if(M.hd&&dn)return;shown++;shownAll++;
-r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">${a}${b?`<small>Case on ${b}</small>`:""}</span><span class="tk"><input type="checkbox" data-k="${k}"${dn?" checked":""}><svg class="cmk" viewBox="0 0 24 24" aria-hidden="true">${CM.inner("cm",dn?1:0)}</svg></span></label>`});
+r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">${a}${b?`<small>Case on ${b}</small>`:""}</span><span class="tk"><input type="checkbox" data-k="${k}"${dn?" checked":""}><svg class="cmk" viewBox="0 0 24 24" aria-hidden="true">${CM.fresh(dn?1:0)}</svg></span></label>`});
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
