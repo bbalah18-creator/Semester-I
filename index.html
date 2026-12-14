@@ -1001,25 +1001,24 @@ function geometry(minCells){
   GAP=parseFloat(cs.columnGap)||4;
   var gw=el.clientWidth;
   if(!gw)return;
-  /* square cells at full width with the fixed gap: pick the column/row pair whose block
-     matches the picture's own ratio most closely, allowing a modest number of spare
-     squares (up to about a quarter over the key count) and never fewer cells than keys.
-     Judged on a nominal cell so the choice is the same at every screen width. */
+  /* exactly one cell per lecture, wrapped: the column count sets everything, so try each
+     one, let the last row end early, and keep the count whose occupied box (columns by
+     rows, short final row included) comes closest to the picture's own ratio. Cells stay
+     square, fill the full width, gaps stay at 4px. */
   if(!COLS||!ROWS){
-    var s=20,maxc=Math.round(minCells*1.26),best=null;
-    for(var C=3;C<=30;C++){
-      for(var R=3;R<=12;R++){
-        var cells=C*R;
-        if(cells<minCells||cells>maxc)continue;
-        var rr=(C*s+(C-1)*GAP)/(R*s+(R-1)*GAP);
-        var err=Math.abs(rr-1/AR)/(1/AR);
-        if(!best||err<best.err)best={C:C,R:R,err:err};
-      }
+    var best=null;
+    for(var C=8;C<=20;C++){
+      var R=Math.ceil(minCells/C);
+      var cell=(gw-(C-1)*GAP)/C;
+      if(cell<8)continue;
+      var Hh=R*cell+(R-1)*GAP;
+      var err=Math.abs((gw/Hh)-1/AR)/(1/AR);
+      if(!best||err<best.err)best={C:C,R:R,err:err};
     }
     if(!best)return;
     COLS=best.C;ROWS=best.R;
   }
-  NC=COLS*ROWS;
+  NC=minCells;
   CW=(gw-(COLS-1)*GAP)/COLS;
   el.style.gridTemplateColumns='repeat('+COLS+','+CW.toFixed(2)+'px)';
   BUILT=true;
@@ -1027,9 +1026,9 @@ function geometry(minCells){
 function paint(){
   var n=el.children;
   if(!n.length)return;
-  /* map the picture to the cells themselves, not the wider grid box they sit in */
-  var f=n[0].getBoundingClientRect(),l=n[n.length-1].getBoundingClientRect();
-  var W=Math.round((l.right-f.left)*100)/100,Hh=Math.round((l.bottom-f.top)*100)/100;
+  /* map the picture across the occupied box: columns by rows, short final row included */
+  var g=el.getBoundingClientRect();
+  var W=Math.round(g.width*100)/100,Hh=Math.round(g.height*100)/100;
   var bw=W,bh=W*AR;
   if(bh<Hh){bh=Hh;bw=Hh/AR;}
   var ox=(W-bw)/2,oy=(Hh-bh)/2;
@@ -1037,7 +1036,7 @@ function paint(){
     if(c.className.indexOf('d')<0)continue;
     var r=c.getBoundingClientRect();
     c.style.backgroundSize=(Math.round(bw*100)/100)+'px '+(Math.round(bh*100)/100)+'px';
-    c.style.backgroundPosition=(Math.round((ox+f.left-r.left)*100)/100)+'px '+(Math.round((oy+f.top-r.top)*100)/100)+'px';
+    c.style.backgroundPosition=(Math.round((ox+g.left-r.left)*100)/100)+'px '+(Math.round((oy+g.top-r.top)*100)/100)+'px';
   }
 }
 function draw(){
