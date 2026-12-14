@@ -782,32 +782,23 @@ body{background:#07100b!important}
 @keyframes barPic{0%,100%{filter:drop-shadow(0 0 3px rgba(55,153,107,.34)) drop-shadow(0 0 8px rgba(19,70,51,.26))}50%{filter:drop-shadow(0 0 8px rgba(55,153,107,.58)) drop-shadow(0 0 18px rgba(19,70,51,.46)) drop-shadow(0 0 30px rgba(238,220,152,.34))}}
 .hvG-pct{background-image:linear-gradient(168deg,#fff8dc 0%,#eedc98 38%,#dacd7f 70%,#b49f58 100%)!important;background-size:100% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 
-/* ---- the 79 per cent: deeper gold, cut into a polished glass chip ---- */
+/* ---- the 79 per cent: struck gold sitting bare on the hero surface, no chip ---- */
 .hero.hvG .hvG-pct{
-  padding:8px 0 9px 11px!important;
-  margin:-8px 0 -9px -11px!important;
-  border-radius:14px;
-  background-image:
-    linear-gradient(168deg,#efd79c 0%,#cba758 32%,#9a7734 66%,#6d531f 100%),
-    linear-gradient(158deg,rgba(255,250,230,.30) 0%,rgba(255,250,230,.10) 18%,rgba(255,250,230,.02) 34%,rgba(255,250,230,0) 46%),
-    radial-gradient(120% 150% at 8% -20%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),
-    linear-gradient(180deg,rgba(40,54,44,.22) 0%,rgba(8,16,11,.34) 62%,rgba(4,9,6,.44) 100%)!important;
-  background-size:100% 100%,100% 100%,100% 100%,100% 100%!important;
-  -webkit-background-clip:text,border-box,border-box,border-box!important;
-  background-clip:text,border-box,border-box,border-box!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:0!important;
+  background:none!important;
+  background-image:linear-gradient(168deg,#efd79c 0%,#cba758 32%,#9a7734 66%,#6d531f 100%)!important;
+  background-size:100% 100%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
   color:transparent!important;-webkit-text-fill-color:transparent!important;
   text-shadow:none!important;
-  box-shadow:
-    inset 0 1px 0 rgba(255,250,230,.50),
-    inset 0 0 0 1px rgba(232,201,121,.16),
-    inset 0 -1px 0 rgba(0,0,0,.55),
-    inset 0 10px 20px -14px rgba(255,250,230,.45),
-    inset 0 -14px 24px -16px rgba(0,0,0,.85),
-    0 16px 34px -20px rgba(0,0,0,.98)!important;
+  box-shadow:none!important;
   filter:
-    drop-shadow(0 1px 0 rgba(255,250,230,.20))
-    drop-shadow(0 2px 3px rgba(0,0,0,.75))
-    drop-shadow(0 9px 16px rgba(0,0,0,.50))!important;
+    drop-shadow(0 -1px 0 rgba(255,250,230,.30))
+    drop-shadow(0 1px 1px rgba(0,0,0,.85))
+    drop-shadow(0 2px 4px rgba(0,0,0,.55))
+    drop-shadow(0 7px 12px rgba(0,0,0,.30))!important;
 }
 
 @media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after{animation:none!important}}
