@@ -766,7 +766,7 @@ body{background:#07100b!important}
 .pb i{background:linear-gradient(90deg,var(--b1),var(--b2) 55%,var(--b3))!important}
 @media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after{animation:none!important}}
 /* semester grid: 95 cells, 19 per row, five rows */
-.mz{display:grid;grid-template-columns:repeat(19,1fr);gap:4px;margin:18px 0 0}
+.mz{display:grid;grid-template-columns:repeat(19,1fr);gap:4px;margin:18px 0 0}/* columns set at load from the picture */
 .mz i{display:block;aspect-ratio:1/1;border-radius:2px;background:rgba(232,201,121,.02);border:1px solid rgba(232,201,121,.15)}
 .mz i.d{background-image:var(--rv,url("reveal.jpg"));background-repeat:no-repeat;background-color:transparent;border-color:transparent;box-shadow:none!important}
 @media (max-width:359px){.mz{gap:3px}}
@@ -982,7 +982,7 @@ new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style'
 (function(){
 var el=document.getElementById('mz');if(!el)return;
 var SRC='reveal.jpg';
-var COLS=19,GAP=4,CW=0,ROWS=5,NC=COLS*5,AR=0.2306,BUILT=false;
+var COLS=19,GAP=4,CW=0,ROWS=5,NC=COLS*5,AR=0.5613,BUILT=false,ROW_CAP=9;
 function H(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 var MAP=null,KS='';
 function keys(){
@@ -1001,17 +1001,32 @@ function buildMap(ks){
   for(var r=0;r<n;r++)m[slots[r]]=ks[ord[r]];
   return m;
 }
-function geometry(){
+function geometry(minCells){
   var cs=getComputedStyle(el);
   GAP=parseFloat(cs.columnGap)||4;
-  var probe=document.createElement('i');
-  el.appendChild(probe);
-  CW=probe.getBoundingClientRect().width;
-  el.removeChild(probe);
   var gw=el.clientWidth;
-  if(!CW||!gw)return;
-  ROWS=Math.max(1,Math.round((gw*AR+GAP)/(CW+GAP)));
-  NC=COLS*ROWS;
+  if(!gw)return;
+  /* square cells, gap fixed: for a row count R the column count that makes the block
+     match the picture's own ratio is C = (gw+gap)/((gw*AR-(R-1)*gap)/R+gap). Try each
+     row count up to the cap, keep the one whose shape matches the picture closest
+     without dropping any lecture key. */
+  var best=null;
+  for(var R=4;R<=ROW_CAP;R++){
+    var C=Math.round((gw+GAP)/((gw*AR-(R-1)*GAP)/R+GAP));
+    if(C<3)continue;
+    var cell=(gw-(C-1)*GAP)/C;
+    if(cell<6)continue;
+    var Hh=R*cell+(R-1)*GAP;
+    var err=Math.abs(Hh-gw*AR)/(gw*AR);
+    var cells=C*R;
+    if(cells<minCells)continue;
+    var score=err+0.002*(cells-minCells);
+    if(!best||score<best.score)best={C:C,R:R,score:score};
+  }
+  if(!best)return;
+  COLS=best.C;ROWS=best.R;NC=COLS*ROWS;
+  CW=(gw-(COLS-1)*GAP)/COLS;
+  el.style.gridTemplateColumns='repeat('+COLS+',1fr)';
   BUILT=true;
 }
 function paint(){
@@ -1029,11 +1044,13 @@ function paint(){
   }
 }
 function draw(){
-  if(!BUILT)geometry();
+  var ks=keys();
+  if(!BUILT)geometry(ks.length);
   if(!BUILT)return;
-  var ks=keys(),sig=ks.join("|");
+  var sig=ks.join("|");
   if(!MAP||sig!==KS){MAP=buildMap(ks);KS=sig;}
   if(ks.length>NC)console.warn('reveal grid: '+(ks.length-NC)+' keys have no cell at this picture ratio');
+  if(NC>ks.length)console.warn('reveal grid: '+(NC-ks.length)+' cells left unlit for '+ks.length+' keys');
   var arr=[];
   for(var i=0;i<NC;i++){var kk=MAP[i];arr.push(kk&&S[kk]?'<i class="d"></i>':'<i></i>');}
   var h=arr.join('');
@@ -1052,10 +1069,9 @@ function use(src){
 }
 function start(){
   if(BUILT)return;
-  geometry();
   draw();
   var t=null;
-  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){geometry();draw();},120)});
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){BUILT=false;geometry(keys().length);draw();},120)});
   var _u=window.updateStats;
   if(_u)window.updateStats=function(){var r=_u.apply(this,arguments);draw();return r};
   if(document.readyState!=='complete')window.addEventListener('load',paint);
