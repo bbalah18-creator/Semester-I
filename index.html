@@ -679,8 +679,31 @@ h1.mt{text-shadow:0 -1px 0 rgba(255,247,220,.28),2px 2px 0 var(--shd),0 0 18px r
 .ft a.ftl{font-size:12.5px;font-weight:700;color:var(--gold);background-color:#0e1a15;
  border:1px solid var(--hair);border-radius:12px;padding:8px 14px;text-decoration:none;display:inline-block}
 
+:root{--cm-ink:#1a1416;--cm-key:#120e0a;--cm-bev:#a3620e;--cm-sha:#0e0a07;--cm-trail:#d98a2e;--cm-r1:#8a4e0a;--cm-r2:#5c3305;--cm-r3:#2a1808;--cm-r4:#171210;--cm-d1:#f8830a;--cm-d2:#d96a02;--cm-body-off:0.62;}
+
+/* clock mark: one palette, driven by the surface the page is on */
+.tk .cmk .mk,.tk .cmk .edge,.tk .cmk .tick{stroke:var(--cm-ink)}
+.tk .cmk .key{stroke:var(--cm-key)}
+.tk .cmk .bev{stroke:var(--cm-bev)}
+.tk .cmk .sha{stroke:var(--cm-sha)}
+.tk .cmk .trail{stroke:var(--cm-trail)}
+.tk .cmk .hand path,.tk .cmk .hand circle,.tk .cmk .tip{fill:var(--cm-ink)}
+.tk .cmk .r1{stop-color:var(--cm-r1)}
+.tk .cmk .r2{stop-color:var(--cm-r2)}
+.tk .cmk .r3{stop-color:var(--cm-r3)}
+.tk .cmk .r4{stop-color:var(--cm-r4)}
+.tk .cmk .d1{stop-color:var(--cm-d1)}
+.tk .cmk .d2{stop-color:var(--cm-d2)}
+
+@media(prefers-color-scheme:light){
+  :root{--cm-ink:#14100e;--cm-key:#0f0c08;--cm-bev:#8a4f0a;--cm-sha:#6b3a05;--cm-trail:#b06f1c;--cm-r1:#7a4408;--cm-r2:#4e2b04;--cm-r3:#24140a;--cm-r4:#15100e;--cm-d1:#ef7d05;--cm-d2:#cc6504;--cm-body-off:0.46;}
+}
+
 /* ================= bare Loki: no framing, no ornament ================= */
 body{background:#07100b!important}
+/* the surface is pinned dark above, so the mark keeps the dark palette even when the
+   OS asks for light; remove this with the pin when the light theme is switched on */
+:root{--cm-ink:#1a1416;--cm-key:#120e0a;--cm-bev:#a3620e;--cm-sha:#0e0a07;--cm-trail:#d98a2e;--cm-r1:#8a4e0a;--cm-r2:#5c3305;--cm-r3:#2a1808;--cm-r4:#171210;--cm-d1:#f8830a;--cm-d2:#d96a02;--cm-body-off:0.62;}
 #bg{display:none!important}
 .hero{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 20px!important}
 .hvG-hair{display:none!important}
@@ -806,6 +829,18 @@ body{background:#07100b!important}
   var CHECK = 'M' + P0[0] + ' ' + P0[1] + 'L' + P1[0] + ' ' + P1[1] + 'L' + P2[0] + ' ' + P2[1];
   var LIT_OFF = 0, LIT_ON = 1;            // rim: off when empty, full when ticked
   var BODY_OFF = 0.62, BODY_ON = 1;
+  try {
+    var _bo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cm-body-off'));
+    if (_bo > 0 && _bo <= 1) BODY_OFF = _bo;
+  } catch (e) {}
+  // the empty-state strength lives in CSS so the page theme owns it
+  function bodyOffNow() {
+    try {
+      var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cm-body-off'));
+      if (v > 0 && v <= 1) return v;
+    } catch (e) {}
+    return BODY_OFF;
+  }
   var UIDN = 0;        // dial: faded dot when empty, solid when ticked
 
   function eioC(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -815,10 +850,10 @@ body{background:#07100b!important}
   function defs(uid) {
     return '<defs>'
       + '<linearGradient id="' + uid + 'g" gradientUnits="userSpaceOnUse" x1="2.4" y1="1.2" x2="16.6" y2="22.8">'
-      + '<stop offset="0" stop-color="' + R_LIT + '"/><stop offset=".34" stop-color="' + R_MID + '"/>'
-      + '<stop offset=".70" stop-color="' + R_DEEP + '"/><stop offset="1" stop-color="' + R_END + '"/></linearGradient>'
+      + '<stop class="r1" offset="0" stop-color="' + R_LIT + '"/><stop class="r2" offset=".34" stop-color="' + R_MID + '"/>'
+      + '<stop class="r3" offset=".70" stop-color="' + R_DEEP + '"/><stop class="r4" offset="1" stop-color="' + R_END + '"/></linearGradient>'
       + '<linearGradient id="' + uid + 'd" gradientUnits="userSpaceOnUse" x1="6" y1="3.2" x2="18.4" y2="21.6">'
-      + '<stop offset="0" stop-color="' + D_TOP + '"/><stop offset="1" stop-color="' + D_BOT + '"/></linearGradient>'
+      + '<stop class="d1" offset="0" stop-color="' + D_TOP + '"/><stop class="d2" offset="1" stop-color="' + D_BOT + '"/></linearGradient>'
       + '</defs>';
   }
 
@@ -831,7 +866,7 @@ body{background:#07100b!important}
       var x1 = 12 + r1 * Math.sin(a), y1 = 12 - r1 * Math.cos(a);
       var x2 = 12 + r2 * Math.sin(a), y2 = 12 - r2 * Math.cos(a);
       s += '<line x1="' + x1.toFixed(2) + '" y1="' + y1.toFixed(2) + '" x2="' + x2.toFixed(2)
-        + '" y2="' + y2.toFixed(2) + '" stroke="' + INK + '" stroke-width="' + w
+        + '" y2="' + y2.toFixed(2) + '" class="mk" stroke="' + INK + '" stroke-width="' + w
         + '" stroke-linecap="round" opacity=".88"/>';
     }
     return s;
@@ -840,7 +875,7 @@ body{background:#07100b!important}
   // the mark itself, drawn at rest in the state asked for (done: 0 or 1)
   function inner(uid, done) {
     var lit = done ? LIT_ON : LIT_OFF;
-    var body = done ? BODY_ON : BODY_OFF;
+    var body = done ? BODY_ON : bodyOffNow();
     var trail = done ? 0 : C;
     return '<g class="body" opacity="' + body + '">'
       + '<circle class="dial" cx="12" cy="12" r="8.6" fill="url(#' + uid + 'd)"/>'
