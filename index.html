@@ -979,7 +979,7 @@ new MutationObserver(sync).observe(bar,{attributes:true,attributeFilter:['style'
 (function(){
 var el=document.getElementById('mz');if(!el)return;
 var SRC='reveal.jpg';
-var COLS=19,GAP=4,CW=0,ROWS=5,NC=95,AR=0.255,BUILT=false;
+var COLS=0,GAP=4,CW=0,ROWS=0,NC=0,AR=0.5613,BUILT=false;
 function H(t){var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
 var MAP=null,KS='';
 function keys(){
@@ -1001,10 +1001,25 @@ function geometry(minCells){
   GAP=parseFloat(cs.columnGap)||4;
   var gw=el.clientWidth;
   if(!gw)return;
-  /* one square per lecture: 95 keys is exactly 19 x 5, so the grid is fixed and the
-     picture is cropped to that band instead of the grid following the picture. Cells
-     stay square, fill the full width, gaps stay at 4px. */
-  COLS=19;ROWS=5;NC=COLS*ROWS;
+  /* square cells at full width with the fixed gap: pick the column/row pair whose block
+     matches the picture's own ratio most closely, allowing a modest number of spare
+     squares (up to about a quarter over the key count) and never fewer cells than keys.
+     Judged on a nominal cell so the choice is the same at every screen width. */
+  if(!COLS||!ROWS){
+    var s=20,maxc=Math.round(minCells*1.26),best=null;
+    for(var C=3;C<=30;C++){
+      for(var R=3;R<=12;R++){
+        var cells=C*R;
+        if(cells<minCells||cells>maxc)continue;
+        var rr=(C*s+(C-1)*GAP)/(R*s+(R-1)*GAP);
+        var err=Math.abs(rr-1/AR)/(1/AR);
+        if(!best||err<best.err)best={C:C,R:R,err:err};
+      }
+    }
+    if(!best)return;
+    COLS=best.C;ROWS=best.R;
+  }
+  NC=COLS*ROWS;
   CW=(gw-(COLS-1)*GAP)/COLS;
   el.style.gridTemplateColumns='repeat('+COLS+','+CW.toFixed(2)+'px)';
   BUILT=true;
