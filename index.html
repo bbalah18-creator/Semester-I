@@ -313,9 +313,6 @@ h1.mt{--ink:var(--gold);--shd:color-mix(in srgb,var(--bg) 70%,#000);position:rel
 .pb::after{content:"";position:absolute;inset:0;border-radius:999px;pointer-events:none;
  background-image:linear-gradient(90deg,var(--tick),var(--tick)),linear-gradient(90deg,var(--tick),var(--tick)),linear-gradient(90deg,var(--tick),var(--tick));
  background-size:1px 100%;background-position:25% 0,50% 0,75% 0;background-repeat:no-repeat}
-/* completed subject reads archived */
-.sc.done .dn{color:var(--gold2);font-size:9px;letter-spacing:.2em;padding:1.5px 5px 1px;border:1px solid color-mix(in srgb,var(--gold2) 60%,transparent);border-radius:3px;transform:rotate(-7deg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold2) 16%,transparent)}
-.sc.done .chev{border-color:color-mix(in srgb,var(--gold2) 45%,transparent);opacity:.55}
 /* engraved bronze plates */
 .ft button,.em button{background:linear-gradient(180deg,rgba(58,46,20,.55),rgba(24,19,9,.62));border:1px solid color-mix(in srgb,var(--gold) 34%,transparent);box-shadow:inset 0 1px 0 rgba(255,240,200,.16),inset 0 -1px 0 rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);letter-spacing:.06em;color:var(--gold)}
 /* rune switch */
@@ -812,24 +809,23 @@ body{background:#07100b!important}
 }
 
 @media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after,.hvG-bar .tl,.hvG-bar .gl,.hvG-bar .fl,.hvG-bar i::before{animation:none!important}.hvG-bar .gl,.hvG-bar .fl{opacity:0!important}}@media (prefers-reduced-motion:reduce){.hvG-bar i,.hvG-bar i::after,.hvG-bar .tl,.hvG-bar .gl,.hvG-bar .fl,.hvG-bar i::before{animation:none!important}.hvG-bar .gl,.hvG-bar .fl{opacity:0!important}}
-/* ---- a finished subject: struck gold that catches the light, warm metal behind it ---- */
-.sc.done .sh b{
-  background-image:linear-gradient(100deg,rgba(255,252,240,0) 0%,rgba(255,252,240,0) 34%,rgba(255,252,240,.85) 48%,rgba(255,252,240,0) 62%,rgba(255,252,240,0) 100%),linear-gradient(168deg,#fdf3d2 0%,#f0d79a 34%,#dcb96a 68%,#b8902f 100%)!important;
-  background-size:60% 100%,100% 100%!important;background-repeat:no-repeat,no-repeat!important;
-  background-position:-70% 0,0 0!important;
-  -webkit-background-clip:text!important;background-clip:text!important;
-  color:transparent!important;-webkit-text-fill-color:transparent!important;
-  animation:subGold 12s cubic-bezier(.45,0,.35,1) infinite!important}
-@keyframes subGold{0%,4%{background-position:-70% 0,0 0}42%{background-position:170% 0,0 0}100%{background-position:170% 0,0 0}}
-.sc.done .sh b .fl{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
-.sc.done .sh .cn{color:#f2d79a!important}
-.sc.done .chev{border-color:rgba(232,201,121,.85)!important;opacity:1!important}
-.sc.done .pb i{background:linear-gradient(90deg,#6f5318 0%,#a67f2c 24%,#dcbb6c 54%,#f6e3a8 82%,#fffaea 100%)!important;box-shadow:none!important;animation:bfill .8s var(--ease-io) backwards!important}
-.sc.done .pb i::before{content:"";position:absolute;top:0;left:0;height:100%;width:38%;border-radius:999px;pointer-events:none;background:linear-gradient(100deg,transparent 0 40%,rgba(255,251,235,.95) 50%,transparent 60%);transform:translateX(-120%);animation:subBarX 12s cubic-bezier(.45,0,.35,1) infinite}
-@keyframes subBarX{0%,10%{transform:translateX(-120%)}56%{transform:translateX(320%)}100%{transform:translateX(320%)}}
-@media (prefers-reduced-motion:reduce){.sc.done .sh b{animation:none!important;background-position:-70% 0,0 0!important}.sc.done .pb i::before{animation:none!important;transform:translateX(-120%)!important}.sc.done .pb i{animation:none!important;filter:none!important}}
 /* ---- subject names in the chosen gold: degree 3, #d4ac5a ---- */
 .sh b{color:#d4ac5a!important}
+
+/* ---- module colours: AEP orange, HBG blue, PCM silver on the subject heading and its bar ---- */
+.sc[data-s="Anatomy"] .sh b,.sc[data-s="Embryology"] .sh b,.sc[data-s="Physiology"] .sh b{color:#ff8a3d!important}
+.sc[data-s="Histology"] .sh b,.sc[data-s="Biochemistry"] .sh b,.sc[data-s="Genetics"] .sh b{color:#5aa0ff!important}
+.sc[data-s="PCM"] .sh b{color:#cfd8e3!important}
+.sc[data-s="Anatomy"] .sh b .fl,.sc[data-s="Embryology"] .sh b .fl,.sc[data-s="Physiology"] .sh b .fl{color:#ff8a3d!important;text-shadow:2px 2px 0 var(--shd)!important}
+.sc[data-s="Histology"] .sh b .fl,.sc[data-s="Biochemistry"] .sh b .fl,.sc[data-s="Genetics"] .sh b .fl{color:#5aa0ff!important;text-shadow:2px 2px 0 var(--shd)!important}
+.sc[data-s="PCM"] .sh b .fl{color:#cfd8e3!important;text-shadow:2px 2px 0 var(--shd)!important}
+.sc[data-s="Anatomy"] .pb i,.sc[data-s="Embryology"] .pb i,.sc[data-s="Physiology"] .pb i{background:linear-gradient(90deg,#7a2a06 0%,#ff7a2f 55%,#ffc48f 100%)!important;box-shadow:0 0 9px rgba(255,122,47,.32),inset -2px 0 0 rgba(255,236,214,.95)!important}
+.sc[data-s="Histology"] .pb i,.sc[data-s="Biochemistry"] .pb i,.sc[data-s="Genetics"] .pb i{background:linear-gradient(90deg,#0a2a55 0%,#2f6ff0 55%,#9cc4ff 100%)!important;box-shadow:0 0 9px rgba(47,111,240,.32),inset -2px 0 0 rgba(220,235,255,.95)!important}
+.sc[data-s="PCM"] .pb i{background:linear-gradient(90deg,#39424f 0%,#9aa8b8 55%,#eef3f9 100%)!important;box-shadow:0 0 9px rgba(180,200,220,.26),inset -2px 0 0 rgba(255,255,255,.95)!important}
+.sc[data-s="Anatomy"] .chev,.sc[data-s="Embryology"] .chev,.sc[data-s="Physiology"] .chev{border-color:#ff8a3d!important}
+.sc[data-s="Histology"] .chev,.sc[data-s="Biochemistry"] .chev,.sc[data-s="Genetics"] .chev{border-color:#5aa0ff!important}
+.sc[data-s="PCM"] .chev{border-color:#cfd8e3!important}
+
 .sh b .fl{color:#d4ac5a!important;text-shadow:2px 2px 0 var(--shd),0 0 16px rgba(212,172,90,.42)!important}
 </style><style id="cmk-css">
 .tk .cmk{width:24px;height:24px;overflow:visible;display:block;transform:translateZ(0);-webkit-transform:translateZ(0);backface-visibility:hidden;-webkit-backface-visibility:hidden;isolation:isolate}
