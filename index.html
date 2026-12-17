@@ -778,14 +778,14 @@ body{background:#07100b!important}
 /* sampled stops: #02230e deep shadow green, #134633 dominant mid field, #37996b jade highlight, #eedc98 horn/lettering gold */
 .hvG-bar{background:linear-gradient(180deg,#030c08,#010604)!important;border:1px solid rgba(218,205,127,.18)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.78),inset 0 -1px 0 rgba(238,220,152,.05)!important}
 .hvG-bar i{background:linear-gradient(90deg,#02230e 0%,#0a3020 10%,#134633 26%,#1d5c40 42%,#37996b 62%,#4c9a70 74%,#b49f58 87%,#dacd7f 95%,#eedc98 100%)!important;box-shadow:0 0 10px rgba(55,153,107,.42),0 0 22px rgba(19,70,51,.46),0 0 34px rgba(238,220,152,.20),inset 0 1px 0 rgba(255,250,224,.28)!important;animation:none!important}
-.hvG-bar i::before{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;border-radius:99px;background:linear-gradient(180deg,#fff8dc,#eedc98 52%,#b49f58);z-index:2;transform-origin:100% 50%;animation:seal 12s ease-in-out infinite}
+.hvG-bar i::before{content:"";position:absolute;right:0;top:0;bottom:0;width:3px;border-radius:99px;background:linear-gradient(180deg,#fff8dc,#eedc98 52%,#b49f58);z-index:2;transform-origin:100% 50%;animation:seal 12s ease-in-out infinite}.hvG-bar i::before{display:none!important}
 .hvG-bar i::after{display:none!important}
 /* ---- the big bar, alive: a slow tide through the metal, one glint per cycle, the seal catching it ---- */
 .hvG-bar i{overflow:hidden!important;isolation:isolate}
 .hvG-bar .tl,.hvG-bar .gl,.hvG-bar .fl{position:absolute;top:0;bottom:0;display:block;pointer-events:none}
 .hvG-bar .tl{left:0;width:200%;background-image:linear-gradient(100deg,rgba(255,248,220,0) 0%,rgba(255,248,220,.06) 40%,rgba(255,250,232,.17) 50%,rgba(255,248,220,.06) 60%,rgba(255,248,220,0) 100%);background-size:50% 100%;background-repeat:repeat-x;animation:tide 12s linear infinite;will-change:transform}
 .hvG-bar .gl{left:0;width:30%;background-image:linear-gradient(100deg,rgba(255,252,240,0) 0%,rgba(255,250,228,.18) 26%,rgba(255,255,246,.56) 50%,rgba(255,250,228,.18) 74%,rgba(255,252,240,0) 100%);mix-blend-mode:screen;opacity:0;animation:glint 12s cubic-bezier(.45,0,.35,1) infinite;will-change:transform,opacity}
-.hvG-bar .fl{right:-6px;width:34px;background-image:radial-gradient(closest-side,rgba(255,244,205,.80),rgba(255,222,140,.28) 52%,rgba(255,222,140,0) 100%);mix-blend-mode:screen;opacity:0;animation:flare 12s ease-in-out infinite;will-change:opacity}
+.hvG-bar .fl{right:-6px;width:34px;background-image:radial-gradient(closest-side,rgba(226,238,255,.78),rgba(150,190,255,.26) 52%,rgba(150,190,255,0) 100%);mix-blend-mode:screen;opacity:0;animation:flare 12s ease-in-out infinite;will-change:opacity}
 @keyframes tide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes glint{0%{transform:translateX(-140%);opacity:0}4%{opacity:.85}38%{transform:translateX(360%);opacity:.9}46%{transform:translateX(410%);opacity:0}100%{transform:translateX(410%);opacity:0}}
 @keyframes flare{0%,34%{opacity:0}44%{opacity:.75}50%{opacity:.30}58%,100%{opacity:0}}
@@ -850,10 +850,10 @@ body{background:#05070f!important}
 #bg .wash{background-color:transparent!important;background-image:radial-gradient(circle at 50% 50%,rgba(124,92,255,.10) 0,rgba(124,92,255,0) 62%)!important;background-size:520px 520px!important;opacity:1!important;mix-blend-mode:normal!important}
 #bg .vig{background:radial-gradient(92% 72% at 50% 34%,rgba(0,0,0,0) 40%,rgba(2,3,10,.8) 100%)!important}
 h1.mt{--ink:#ffb26b!important;--shd:#3d1a3f!important}
-.hero{background:radial-gradient(64% 52% at 2% -14%,rgba(255,122,47,.50) 0%,rgba(255,122,47,0) 58%),radial-gradient(70% 54% at 102% 6%,rgba(59,130,246,.46) 0%,rgba(59,130,246,0) 60%),linear-gradient(158deg,#101838 0%,#0d1430 52%,#080b16 100%)!important;border-color:rgba(124,92,255,.30)!important;box-shadow:0 18px 44px -18px rgba(4,6,20,.75),inset 0 1px 0 rgba(255,255,255,.05)!important}
+.hero{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
 .hero.hvG .hvG-pct,.hero .hvG-pct.cin,.hvG-pct.cin,.hvG-pct{background-image:linear-gradient(168deg,#fff0d4 0%,#ffb26b 32%,#ff7a2f 64%,#b84a12 100%)!important;background-size:100% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 .hvG-bar{background:linear-gradient(90deg,rgba(226,232,240,.34),rgba(203,213,225,.24) 62%,rgba(226,232,240,.30))!important;border-color:rgba(226,232,240,.34)!important;box-shadow:0 0 12px rgba(255,122,47,.12),inset 0 0 0 1px rgba(226,232,240,.18)!important}
-.hvG-bar i{background-image:linear-gradient(90deg,#5d1f0c 0%,#c2521c 34%,#ff7a2f 70%,#ffd9a8 100%)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:0 0 10px rgba(255,122,47,.34),0 0 22px rgba(255,122,47,.16)!important}
+.hvG-bar i{background-image:linear-gradient(90deg,#ff7a2f 0%,#ff9a4d 22%,#c2a6f0 58%,#5b8ef5 82%,#3b82f6 100%)!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:0 0 12px rgba(120,140,255,.30),0 0 24px rgba(255,122,47,.16)!important}
 [data-s]{--a:#ff7a2f!important}
 .pb i{background:linear-gradient(90deg,#5d1f0c 0%,#c2521c 55%,#ffb26b 100%)!important}
 .sbl i{background:linear-gradient(90deg,#5d1f0c,#c2521c 46%,#ff9d5c 72%,#ffd9a8 100%)!important}
