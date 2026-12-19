@@ -1243,7 +1243,7 @@ r+=`<label class="r${dn?" d":""}"><span class="n">${i+1}</span><span class="t">$
 if(r)rows+=r}
 if(!shown)continue;
 const cl=M.cl[ck]&&!q?" cl":"";
-h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt"><svg class="sg" viewBox="0 2.4 24 19.2" aria-hidden="true"><use href="#sgsym"/></svg><span class="fl">${o.s[0]}</span>${o.s.slice(1)}</b><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
+h+=`<section class="sc${cl}${done?" done":""}" data-s="${o.s}" style="--a:${o.c}"><button type="button" class="sh" data-c="${ck}" aria-expanded="${cl?"false":"true"}"><b class="mt"><svg class="sg" viewBox="0 2.4 24 19.2" aria-hidden="true"><defs><linearGradient id="sa-${o.s}" x1="0" y1="0" x2=".18" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset=".10" stop-color="#ffffff"/><stop offset=".24" stop-color="#a9b4c0"/><stop offset=".40" stop-color="#6d7885"/><stop offset=".52" stop-color="#e4ecf3"/><stop offset=".62" stop-color="#ffffff"/><stop offset=".74" stop-color="#9ba6b2"/><stop offset=".86" stop-color="#d3dbe3"/><stop offset="1" stop-color="#aab4bf"/></linearGradient><linearGradient id="sr-${o.s}" x1="0" y1="1" x2=".3" y2=".5"><stop offset="0" style="stop-color:var(--sc)" stop-opacity=".55"/><stop offset=".16" style="stop-color:var(--sc)" stop-opacity=".24"/><stop offset=".42" style="stop-color:var(--sc)" stop-opacity=".03"/><stop offset="1" style="stop-color:var(--sc)" stop-opacity="0"/></linearGradient><linearGradient id="cg-${o.s}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--sc)" stop-opacity="0"/><stop offset=".34" style="stop-color:var(--sc)" stop-opacity=".55"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".6"/><stop offset=".66" style="stop-color:var(--sc)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--sc)" stop-opacity="0"/></linearGradient><mask id="sm-${o.s}"><rect width="24" height="24" fill="#000"/><circle cx="11.8" cy="12" r="9.6" fill="#fff"/><circle cx="14.6" cy="9.6" r="9.4" fill="#000"/></mask></defs><g mask="url(#sm-${o.s})"><rect width="24" height="24" fill="url(#sa-${o.s})"/><rect width="24" height="24" fill="url(#sr-${o.s})"/><ellipse cx="8.4" cy="7.5" rx="1.25" ry="2.1" fill="#ffffff" fill-opacity=".55" transform="rotate(-28 8.4 7.5)"/><circle cx="11.8" cy="12" r="9.55" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width=".45"/><circle cx="14.55" cy="9.6" r="9.3" fill="none" style="stroke:var(--sc)" stroke-opacity=".30" stroke-width="3"/><circle cx="14.55" cy="9.6" r="9.32" fill="none" style="stroke:var(--sc)" stroke-opacity=".62" stroke-width=".6"/><rect class="cg" x="0" y="0" width="9" height="24" fill="url(#cg-${o.s})"/></g><linearGradient id="sv-${o.s}" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#b6c0cb"/><stop offset=".45" stop-color="#8b96a2"/><stop offset="1" stop-color="#6c7682"/></linearGradient><path fill="url(#sv-${o.s})" stroke="#eef4f8" stroke-opacity=".30" stroke-width=".28" stroke-linejoin="round" d="M10.6 4.2C12.6 3.6 14.9 3.7 16.4 4.8 17.6 7.4 17.4 10.4 16.2 12.9Q15.2 11.2 14.2 12.9Q13.2 11.0 12.2 12.7Q11.2 10.6 10.4 12.2 10.0 8.1 10.6 4.2Z"/></svg><span class="fl">${o.s[0]}</span>${o.s.slice(1)}</b><span class="cn">${sd}/${sn}</span><span class="chev"></span><span class="pb"><i style="width:${sn?Math.round(sd/sn*100):0}%"><svg class="pmsvg" preserveAspectRatio="none" aria-hidden="true"><rect class="pmr" x="-26" y="0" width="200%" height="100%" fill="url(#pm-${o.s})"/></svg></i></span></button><div class="rw"><div class="row">${rows}</div></div></section>`}
 $("list").innerHTML=h||EMPTY;
 if(!shownAll)fillEmpty();
 }
@@ -1488,4 +1488,32 @@ setTimeout(function(){if(!BUILT)start();},2500);
   });
 })();
 </script>
+<style id="silver-name">
+.sc .sh b{background-image:
+ linear-gradient(100deg,transparent 0%,color-mix(in srgb,var(--sc) 26%,transparent) 30%,
+  color-mix(in srgb,#ffffff 62%,transparent) 44%,color-mix(in srgb,#ffffff 62%,transparent) 56%,
+  color-mix(in srgb,var(--sc) 26%,transparent) 70%,transparent 100%),
+ linear-gradient(170deg,
+ #ffffff 0%,#ffffff 14%,#eef5fb 26%,#c4d0dc 38%,#96a2af 48%,
+ #6a7581 56%,#5c6773 61%,#e8f0f8 63.5%,color-mix(in srgb,var(--sc) 88%,#727d89) 67%,
+ color-mix(in srgb,var(--sc) 58%,#9fabb8) 73%,#dae5f0 80%,
+ #ffffff 90%,#f4f9fe 100%)!important;
+ background-size:30% 70%,100% 100%;
+ background-repeat:no-repeat,no-repeat;
+ background-position:-40% 56%,0 0;
+ animation:nmGlint 12s cubic-bezier(.45,0,.35,1) infinite;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+ text-shadow:none!important;filter:none!important}
+@keyframes nmGlint{0%{background-position:-40% 56%,0 0}
+ 70%,100%{background-position:85% 56%,0 0}}
+.sc .sh b .fl{-webkit-text-fill-color:transparent!important;color:transparent!important;text-shadow:none!important}
+.sc .sh b .sg{-webkit-text-fill-color:initial}
+.sc .sg .cg{transform:translateX(-10px);will-change:transform;
+ animation:sgGlint 12s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes sgGlint{0%{transform:translateX(-10px);opacity:0}
+ 3%{opacity:.95}60%{transform:translateX(20px)}
+ 70%{transform:translateX(27px);opacity:0}
+ 100%{transform:translateX(27px);opacity:0}}
+</style>
 </body></html>
